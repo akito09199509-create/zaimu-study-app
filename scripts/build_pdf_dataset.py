@@ -13,7 +13,7 @@ VENDOR = ROOT / ".vendor"
 if str(VENDOR) not in sys.path:
     sys.path.insert(0, str(VENDOR))
 
-from pypdf import PdfReader  # type: ignore
+import fitz  # type: ignore
 
 PDF_DIR = Path("/Users/akitomatsubara/Downloads/財務諸表論　要点チェック　分割版")
 OUT_DIR = ROOT / "generated"
@@ -22,7 +22,10 @@ OUT_JS = OUT_DIR / "pdf_dataset.js"
 
 CHAPTER_RE = re.compile(r"第\s*([０-９0-9]+)\s*章[　 ]*([^\n]+)")
 SECTION_MARK_RE = re.compile(r"＜問\s*題＞|＜解\s*答＞")
-QUESTION_LINE_RE = re.compile(r"^\s*([0-9０-９]+)\s+(.*)$")
+QUESTION_LINE_RE = re.compile(r"^\s*([0-9０-９]+)(?:\s+|(?=[⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽①②③④⑤⑥⑦⑧⑨⑩]))(.*\S.*)$")
+QUESTION_HINT_RE = re.compile(
+    r"(述べ|答え|示し|説明|選び|指摘|完成|当てはまる|理由|定義|必要性|採用根拠|認識時点|認識基準|名称)"
+)
 
 
 @dataclass
@@ -38,6 +41,8 @@ class ChapterChunk:
     chapter_title: str
     source_file: str
     source_pages: list[int] = field(default_factory=list)
+    question_sections: list[str] = field(default_factory=list)
+    answer_sections: list[str] = field(default_factory=list)
     question_block: str = ""
     answer_block: str = ""
     qa_items: list[QAItem] = field(default_factory=list)
@@ -60,14 +65,22 @@ def normalize_text(text: str) -> str:
 
 
 def extract_pdf_text(path: Path) -> list[str]:
-    reader = PdfReader(str(path))
-    pages = []
-    for page in reader.pages:
-        pages.append(normalize_text(page.extract_text() or ""))
-    return pages
+    doc = fitz.open(path)
+    try:
+        return [normalize_text(page.get_text() or "") for page in doc]
+    finally:
+        doc.close()
 
 
 def iter_chapter_chunks(path: Path, pages: list[str]) -> Iterable[ChapterChunk]:
+    return iter_chapter_chunks_with_continuation(path, pages, None)
+
+
+def iter_chapter_chunks_with_continuation(
+    path: Path,
+    pages: list[str],
+    continuation: tuple[int, str] | None,
+) -> Iterable[ChapterChunk]:
     current: ChapterChunk | None = None
     for index, page_text in enumerate(pages, start=1):
         if not page_text:
@@ -84,36 +97,49 @@ def iter_chapter_chunks(path: Path, pages: list[str]) -> Iterable[ChapterChunk]:
                 source_file=path.name,
                 source_pages=[index],
             )
+        elif current is None and continuation:
+            current = ChapterChunk(
+                chapter_no=continuation[0],
+                chapter_title=continuation[1],
+                source_file=path.name,
+                source_pages=[index],
+            )
         elif current:
             current.source_pages.append(index)
 
         if current:
             sections = split_problem_answer_blocks(page_text)
-            if sections["question"]:
-                current.question_block = normalize_text((current.question_block + "\n\n" + sections["question"]).strip())
-            if sections["answer"]:
-                current.answer_block = normalize_text((current.answer_block + "\n\n" + sections["answer"]).strip())
+            for kind, body in sections:
+                if kind == "question":
+                    current.question_sections.append(body)
+                else:
+                    current.answer_sections.append(body)
+            if current.question_sections:
+                current.question_block = normalize_text("\n\n".join(current.question_sections))
+            if current.answer_sections:
+                current.answer_block = normalize_text("\n\n".join(current.answer_sections))
 
     if current:
         yield current
 
 
-def split_problem_answer_blocks(text: str) -> dict[str, str]:
-    question = ""
-    answer = ""
-    q_match = re.search(r"＜問\s*題＞", text)
-    a_match = re.search(r"＜解\s*答＞", text)
-    if q_match and a_match:
-        question = text[q_match.end():a_match.start()]
-        answer = text[a_match.end():]
-    elif q_match:
-        question = text[q_match.end():]
-    elif a_match:
-        answer = text[a_match.end():]
-    return {"question": normalize_text(question), "answer": normalize_text(answer)}
+def split_problem_answer_blocks(text: str) -> list[tuple[str, str]]:
+    matches = list(SECTION_MARK_RE.finditer(text))
+    if not matches:
+        return []
+
+    sections: list[tuple[str, str]] = []
+    for idx, match in enumerate(matches):
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+        body = normalize_text(text[match.end():end])
+        if not body:
+            continue
+        kind = "question" if "問" in match.group(0) else "answer"
+        sections.append((kind, body))
+    return sections
 
 
-def split_numbered_items(block: str) -> list[tuple[str, str]]:
+def split_numbered_items(block: str, *, for_questions: bool) -> list[tuple[str, str]]:
     items: list[tuple[str, str]] = []
     current_number = ""
     current_lines: list[str] = []
@@ -134,6 +160,8 @@ def split_numbered_items(block: str) -> list[tuple[str, str]]:
     deduped: list[tuple[str, str]] = []
     seen = set()
     for num, body in items:
+        if should_skip_numbered_item(body, for_questions=for_questions):
+            continue
         key = (num, body)
         if key in seen:
             continue
@@ -142,13 +170,39 @@ def split_numbered_items(block: str) -> list[tuple[str, str]]:
     return deduped
 
 
+def should_skip_numbered_item(body: str, *, for_questions: bool) -> bool:
+    body = normalize_text(body)
+    if not body:
+        return True
+    if body == "専門課程税理士コース復習用":
+        return True
+    if not for_questions:
+        return False
+    if QUESTION_HINT_RE.search(body):
+        return False
+    if len(body) <= 40 and "\n" not in body:
+        return True
+    return False
+
+
 def pair_qas(question_block: str, answer_block: str) -> list[QAItem]:
-    questions = split_numbered_items(question_block)
-    answers = split_numbered_items(answer_block)
+    questions = split_numbered_items(question_block, for_questions=True)
+    answers = split_numbered_items(answer_block, for_questions=False)
     pairs: list[QAItem] = []
     for idx, (num, body) in enumerate(questions):
         answer = answers[idx][1] if idx < len(answers) else ""
         pairs.append(QAItem(number=num, question=body, answer=answer))
+    return pairs
+
+
+def pair_sectioned_qas(question_sections: list[str], answer_sections: list[str]) -> list[QAItem]:
+    pairs: list[QAItem] = []
+    for question_block, answer_block in zip(question_sections, answer_sections):
+        questions = split_numbered_items(question_block, for_questions=True)
+        answers = split_numbered_items(answer_block, for_questions=False)
+        for idx, (num, body) in enumerate(questions):
+            answer = answers[idx][1] if idx < len(answers) else ""
+            pairs.append(QAItem(number=num, question=body, answer=answer))
     return pairs
 
 
@@ -163,6 +217,8 @@ def merge_chapters(chapters: list[dict]) -> list[dict]:
                 "chapter_title": chapter["chapter_title"],
                 "source_files": [chapter["source_file"]],
                 "source_pages_by_file": {chapter["source_file"]: chapter["source_pages"]},
+                "question_sections": list(chapter.get("question_sections", [])),
+                "answer_sections": list(chapter.get("answer_sections", [])),
                 "question_block": chapter["question_block"],
                 "answer_block": chapter["answer_block"],
             }
@@ -173,6 +229,8 @@ def merge_chapters(chapters: list[dict]) -> list[dict]:
             dest["source_files"].append(chapter["source_file"])
         dest["source_pages_by_file"].setdefault(chapter["source_file"], [])
         dest["source_pages_by_file"][chapter["source_file"]].extend(chapter["source_pages"])
+        dest["question_sections"].extend(chapter.get("question_sections", []))
+        dest["answer_sections"].extend(chapter.get("answer_sections", []))
         if chapter["question_block"]:
             dest["question_block"] = normalize_text((dest["question_block"] + "\n\n" + chapter["question_block"]).strip())
         if chapter["answer_block"]:
@@ -181,7 +239,7 @@ def merge_chapters(chapters: list[dict]) -> list[dict]:
     result = []
     for chapter_no in sorted(merged):
         item = merged[chapter_no]
-        item["qa_items"] = [asdict(qa) for qa in pair_qas(item["question_block"], item["answer_block"])]
+        item["qa_items"] = [asdict(qa) for qa in pair_sectioned_qas(item["question_sections"], item["answer_sections"])]
         result.append(item)
     return result
 
@@ -189,9 +247,13 @@ def merge_chapters(chapters: list[dict]) -> list[dict]:
 def build_dataset() -> dict:
     dataset: list[dict] = []
     pdf_files = sorted(PDF_DIR.glob("*.pdf"))
+    continuation: tuple[int, str] | None = None
     for pdf_path in pdf_files:
         pages = extract_pdf_text(pdf_path)
-        for chunk in iter_chapter_chunks(pdf_path, pages):
+        file_chunks = list(iter_chapter_chunks_with_continuation(pdf_path, pages, continuation))
+        if file_chunks:
+            continuation = (file_chunks[-1].chapter_no, file_chunks[-1].chapter_title)
+        for chunk in file_chunks:
             chunk.qa_items = pair_qas(chunk.question_block, chunk.answer_block)
             dataset.append(
                 {
@@ -200,6 +262,8 @@ def build_dataset() -> dict:
                     "chapter_title": chunk.chapter_title,
                     "source_file": chunk.source_file,
                     "source_pages": chunk.source_pages,
+                    "question_sections": chunk.question_sections,
+                    "answer_sections": chunk.answer_sections,
                     "question_block": chunk.question_block,
                     "answer_block": chunk.answer_block,
                     "qa_items": [asdict(item) for item in chunk.qa_items],

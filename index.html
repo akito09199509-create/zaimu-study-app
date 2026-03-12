@@ -7,32 +7,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0c0c0e;
-  --bg2: #111114;
-  --surface: #17171c;
-  --surface2: #1e1e25;
-  --surface3: #26262f;
-  --border: #2c2c38;
-  --border2: #3c3c4c;
-  --text: #eae6de;
-  --text2: #8a8690;
-  --text3: #4a4858;
-  --gold: #c9a253;
-  --gold2: #e8c07a;
-  --gold-d: rgba(201,162,83,.14);
-  --red: #e05252;
-  --red-d: rgba(224,82,82,.13);
-  --green: #52b788;
-  --green-d: rgba(82,183,136,.13);
-  --blue: #6fa3d4;
-  --blue-d: rgba(111,163,212,.13);
-  --purple: #a78bfa;
-  --purple-d: rgba(167,139,250,.13);
+  --bg: #f7f3eb;
+  --bg2: #fffdf8;
+  --surface: #ffffff;
+  --surface2: #f5efe3;
+  --surface3: #ece3d3;
+  --border: #ddd1bc;
+  --border2: #cbb99d;
+  --text: #2a2118;
+  --text2: #685947;
+  --text3: #94816a;
+  --gold: #9f7440;
+  --gold2: #c5965b;
+  --gold-d: rgba(159,116,64,.12);
+  --red: #c4574b;
+  --red-d: rgba(196,87,75,.12);
+  --green: #3d8b67;
+  --green-d: rgba(61,139,103,.12);
+  --blue: #457ca8;
+  --blue-d: rgba(69,124,168,.12);
+  --purple: #8a74bf;
+  --purple-d: rgba(138,116,191,.12);
+  --shadow: 0 18px 40px rgba(84, 60, 29, .08);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  background: radial-gradient(circle at top, rgba(201,162,83,.09), transparent 30%), var(--bg);
+  background:
+    radial-gradient(circle at top, rgba(197,150,91,.18), transparent 28%),
+    linear-gradient(180deg, #fffdf9 0%, #f6efe4 100%);
   color: var(--text);
   font-family: 'Noto Sans JP', sans-serif;
   min-height: 100vh;
@@ -43,8 +46,8 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(201,162,83,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201,162,83,.025) 1px, transparent 1px);
+    linear-gradient(rgba(159,116,64,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159,116,64,.045) 1px, transparent 1px);
   background-size: 56px 56px;
   pointer-events: none;
   z-index: 0;
@@ -68,7 +71,7 @@ body::before {
   padding: 8px 14px;
   border-radius: 6px;
   border: 1px solid var(--border2);
-  background: transparent;
+  background: rgba(255,255,255,.72);
   color: var(--text2);
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 11px;
@@ -92,12 +95,13 @@ body::before {
 .home-title { font-family: 'Shippori Mincho', serif; font-size: clamp(24px, 5vw, 34px); font-weight: 800; line-height: 1.35; letter-spacing: 2px; margin-bottom: 10px; }
 .home-sub { font-size: 13px; color: var(--text2); line-height: 1.8; }
 .panel {
-  background: linear-gradient(180deg, rgba(255,255,255,.01), transparent), var(--surface);
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(250,245,237,.9));
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 18px;
+  box-shadow: var(--shadow);
 }
-.toolbar-grid, .summary-grid, .stats-row, .result-grid {
+.toolbar-grid, .summary-grid, .stats-row, .result-grid, .mistake-summary-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
@@ -122,9 +126,10 @@ body::before {
 .setting-note, .panel-note { font-size: 11px; color: var(--text3); line-height: 1.7; }
 .panel-title { font-size: 12px; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
 .summary-grid { margin: 0 0 24px; }
-.summary-card, .stat-card, .mode-card, .qset-btn, .q-card, .ca-item, .qs-item, .log-item, .flash-card, .result-wrap {
+.summary-card, .stat-card, .mode-card, .qset-btn, .q-card, .ca-item, .qs-item, .log-item, .flash-card, .result-wrap, .mistake-card, .mistake-item {
   background: var(--surface);
   border: 1px solid var(--border);
+  box-shadow: 0 10px 24px rgba(84, 60, 29, .05);
 }
 .summary-card, .stat-card { border-radius: 8px; padding: 16px; }
 .summary-kicker, .stat-lbl { font-size: 10px; color: var(--text3); letter-spacing: 2px; margin-bottom: 6px; }
@@ -180,7 +185,7 @@ body::before {
 .mode-icon { font-size: 24px; margin-bottom: 10px; }
 .mode-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
 .mode-desc { font-size: 11px; color: var(--text2); line-height: 1.7; }
-.ch-list, .log-list, .qset-grid, .ch-accuracy-list, .q-status-list { display: flex; flex-direction: column; gap: 8px; }
+.ch-list, .log-list, .qset-grid, .ch-accuracy-list, .q-status-list, .mistake-list { display: flex; flex-direction: column; gap: 8px; }
 .ch-row {
   display: flex;
   align-items: center;
@@ -195,12 +200,30 @@ body::before {
 .ch-row:hover { border-color: var(--border2); background: var(--surface2); }
 .ch-color { width: 4px; height: 40px; border-radius: 999px; flex-shrink: 0; }
 .ch-info { flex: 1; }
+.ch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 .ch-label { font-size: 10px; letter-spacing: 2px; color: var(--text3); margin-bottom: 2px; }
 .ch-name { font-size: 14px; font-weight: 500; }
+.mastery-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: 1px solid currentColor;
+}
 .ch-stats { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
 .ch-stat { font-size: 11px; color: var(--text3); }
 .ch-stat span { color: var(--text2); font-weight: 500; }
-.ch-progress, .ca-bar, .progress-bar, .flash-mini-bar { width: 86px; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+.ch-progress, .ca-bar, .progress-bar, .flash-mini-bar { width: 86px; height: 5px; background: #e6dac5; border-radius: 3px; overflow: hidden; flex-shrink: 0; }
 .ch-progress-fill, .ca-bar-fill, .progress-bar-fill, .flash-mini-fill { height: 100%; border-radius: 3px; transition: width .5s ease; }
 .log-list { max-height: 220px; overflow-y: auto; }
 .log-item, .qs-item {
@@ -215,7 +238,7 @@ body::before {
 .log-score { margin-left: auto; font-weight: 700; flex-shrink: 0; }
 .log-score.pass { color: var(--green); }
 .log-score.fail { color: var(--red); }
-#mode-select, #stats { padding-top: 28px; }
+#mode-select, #stats, #mistakes { padding-top: 28px; }
 .back-btn {
   display: inline-flex;
   align-items: center;
@@ -239,6 +262,84 @@ body::before {
   gap: 12px;
   margin-bottom: 14px;
   flex-wrap: wrap;
+}
+.mistake-summary-grid { margin: 0 0 24px; }
+.mistake-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.mistake-card {
+  border-radius: 8px;
+  padding: 16px;
+}
+.mistake-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.mistake-card-body {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.mistake-item {
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.mistake-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mistake-item-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+.mistake-item-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--text3);
+}
+.mistake-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mistake-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+.mistake-item-text {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text2);
+  margin-bottom: 12px;
+}
+.mistake-item-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mistake-empty {
+  padding: 18px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border2);
+  color: var(--text3);
+  font-size: 12px;
 }
 .qset-btn {
   display: flex;
@@ -316,6 +417,28 @@ body::before {
   position: relative;
   overflow: hidden;
 }
+.q-card-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.mark-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  user-select: none;
+}
+.mark-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+}
+.quiz-inline-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .q-card::before {
   content: '';
   position: absolute;
@@ -444,6 +567,7 @@ body::before {
   cursor: pointer;
   position: relative;
 }
+.flash-card.long { min-height: 360px; }
 .flash-card::before {
   content: '';
   position: absolute;
@@ -475,13 +599,22 @@ body::before {
   border-radius: 10px;
   min-height: 240px;
 }
-.flash-front { background: var(--surface); }
+.flash-face.long {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 360px;
+}
+.flash-front { background: linear-gradient(180deg, #fffdfa 0%, #ffffff 100%); }
 .flash-back { background: var(--purple-d); border: 1px solid rgba(167,139,250,.2); transform: rotateY(180deg); }
 .flash-hint-txt { font-size: 10px; letter-spacing: 3px; color: var(--text3); margin-bottom: 18px; }
 .flash-term-txt { font-family: 'Shippori Mincho', serif; font-size: clamp(22px, 5vw, 30px); font-weight: 700; line-height: 1.4; }
+.flash-term-txt.long { font-size: clamp(16px, 3vw, 22px); line-height: 1.75; letter-spacing: .5px; }
 .flash-def-txt { font-size: 14px; line-height: 1.9; }
+.flash-def-txt.long { font-size: 13px; line-height: 2; }
 .flash-def-txt em { color: var(--purple); font-style: normal; font-weight: 700; }
 .flash-ch-tag { font-size: 10px; letter-spacing: 2px; color: var(--text3); margin-top: 12px; }
+.flash-face.long .flash-ch-tag { margin-top: auto; padding-top: 16px; }
 .flash-rate { margin: 16px 0; display: none; }
 .flash-rate.show { display: flex; }
 .rate-btn {
@@ -511,7 +644,9 @@ body::before {
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
+  flex-wrap: wrap;
 }
+.bl-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .bl-meta { font-size: 12px; color: var(--text3); }
 .bl-stage { margin-bottom: 18px; }
 .bl-card {
@@ -549,7 +684,7 @@ body::before {
   padding: 2px 8px;
   margin: 0 4px;
   border-bottom: 2px solid var(--gold);
-  background: var(--bg2);
+  background: rgba(255,255,255,.96);
   color: var(--gold);
   cursor: pointer;
 }
@@ -564,7 +699,7 @@ body::before {
   margin: 0 4px;
   border: none;
   border-bottom: 2px solid var(--gold);
-  background: var(--bg2);
+  background: rgba(255,255,255,.98);
   color: var(--text);
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 13px;
@@ -649,7 +784,7 @@ body::before {
   margin: 0 4px;
   border: none;
   border-bottom: 2px solid var(--blue);
-  background: var(--bg2);
+  background: rgba(255,255,255,.98);
   color: var(--text);
   font-family: 'Noto Sans JP', sans-serif;
   font-size: 13px;
@@ -662,7 +797,7 @@ body::before {
   width: 100%;
   min-height: 240px;
   padding: 16px 18px;
-  background: var(--surface2);
+  background: rgba(255,255,255,.98);
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
@@ -684,7 +819,7 @@ body::before {
   border: 1px solid rgba(201,162,83,.25);
   border-radius: 6px;
   font-size: 12px;
-  color: #fde68a;
+  color: var(--text);
   white-space: pre-wrap;
 }
 #result { padding-top: 40px; }
@@ -730,7 +865,7 @@ body::before {
 .result-pct-unit { font-size: 12px; color: var(--text3); margin-top: 2px; }
 .result-title { font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
 .result-msg { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 28px; }
-.rg-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 10px; text-align: center; }
+.rg-item { background: linear-gradient(180deg, #fffdfa 0%, #f7efe4 100%); border: 1px solid var(--border); border-radius: 8px; padding: 14px 10px; text-align: center; }
 .rg-num { font-size: 26px; display: block; margin-bottom: 4px; }
 .rg-num.r { color: var(--red); }
 .result-btn { border-radius: 8px; }
@@ -776,10 +911,10 @@ body::before {
 .pa-title { font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
 .pa-sub { font-size: 13px; color: var(--text2); }
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-track { background: #f2eadf; }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
 @media (max-width: 720px) {
-  .toolbar-grid, .summary-grid, .stats-row, .result-grid, .mode-grid { grid-template-columns: 1fr; }
+  .toolbar-grid, .summary-grid, .stats-row, .result-grid, .mode-grid, .mistake-summary-grid, .mistake-actions { grid-template-columns: 1fr; }
   .top-nav, .qset-toolbar, .stats-toolbar, .flash-toolbar, .bl-toolbar, .written-toolbar, .quiz-header, .flash-header { align-items: flex-start; flex-direction: column; }
   .q-card, .result-wrap { padding: 22px 18px; }
   .flash-card, .flash-inner, .flash-face { min-height: 260px; }
@@ -800,6 +935,7 @@ body::before {
     <div class="nav-btns">
       <button class="nav-btn active" id="nav-home" onclick="showScreen('home')">ホーム</button>
       <button class="nav-btn" id="nav-flash" onclick="goFlash()">フラッシュ</button>
+      <button class="nav-btn" id="nav-mistakes" onclick="showScreen('mistakes');renderMistakes()">ミス帳</button>
       <button class="nav-btn" id="nav-stats" onclick="showScreen('stats');renderStats()">記録</button>
     </div>
   </nav>
@@ -863,7 +999,7 @@ body::before {
       <div class="mode-card" style="--mc-color:var(--gold)" onclick="goBlackletter()">
         <div class="mode-icon">⬛</div>
         <div class="mode-name">会計基準穴埋め</div>
-        <div class="mode-desc">第14章の黒枠赤字を択一と入力で定着させる。</div>
+        <div class="mode-desc">全章の会計基準・重要語句を穴埋めで反復する。</div>
       </div>
     </div>
 
@@ -952,9 +1088,12 @@ body::before {
     </div>
 
     <div class="bl-toolbar">
-      <div class="toggle-group">
-        <button class="toggle-btn active" data-bl-mode="choice" onclick="setBlackletterMode('choice')">択一入力</button>
-        <button class="toggle-btn" data-bl-mode="input" onclick="setBlackletterMode('input')">直接入力</button>
+      <div class="bl-controls">
+        <div class="toggle-group">
+          <button class="toggle-btn active" data-bl-mode="choice" onclick="setBlackletterMode('choice')">択一入力</button>
+          <button class="toggle-btn" data-bl-mode="input" onclick="setBlackletterMode('input')">直接入力</button>
+        </div>
+        <select class="select-input" id="bl-chapter-filter" onchange="applyBlackletterFilter()" style="min-width:220px"></select>
       </div>
       <div class="bl-meta" id="bl-meta"></div>
     </div>
@@ -967,7 +1106,7 @@ body::before {
     <div class="flash-mini-bar"><div class="flash-mini-fill" id="bl-bar"></div></div>
     <div class="bl-stage" id="bl-stage"></div>
     <div class="feedback" id="bl-fb"></div>
-    <button class="next-btn" id="bl-next" onclick="nextBlackletter()">次の基準へ →</button>
+    <button class="next-btn" id="bl-next" onclick="nextBlackletter()">次の問題へ →</button>
   </div>
 
   <div class="screen" id="written">
@@ -998,6 +1137,14 @@ body::before {
       <div class="result-ring"><div class="result-pct" id="r-pct">0</div><div class="result-pct-unit">%</div></div>
       <div class="result-title" id="r-title"></div>
       <div class="result-msg" id="r-msg"></div>
+      <div class="panel" id="result-next-action" style="display:none;margin-bottom:22px;text-align:left">
+        <div class="panel-title">Next Action</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:6px" id="result-next-title"></div>
+        <div class="panel-note" id="result-next-body"></div>
+        <div class="summary-cta">
+          <button class="inline-btn" id="result-next-btn">このまま進む</button>
+        </div>
+      </div>
       <div class="result-grid">
         <div class="rg-item"><span class="rg-num g" id="r-ok">0</span><div class="rg-lbl">正解</div></div>
         <div class="rg-item"><span class="rg-num r" id="r-ng">0</span><div class="rg-lbl">不正解</div></div>
@@ -1027,17 +1174,59 @@ body::before {
     <div class="sec-head">問題別 状況</div>
     <div class="q-status-list" id="q-status-list"></div>
   </div>
+
+  <div class="screen" id="mistakes">
+    <button class="back-btn" onclick="showScreen('home')">← ホームへ戻る</button>
+    <div class="stats-title">ミス帳</div>
+    <div class="ms-sub">落とした問題をまとめて見返し、そのまま再出題できます。</div>
+
+    <div class="mistake-summary-grid">
+      <div class="stat-card"><div class="stat-num r" id="mistake-open-count">0</div><div class="stat-lbl">未解消ミス</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="mistake-frequent-count">0</div><div class="stat-lbl">3回以上ミス</div></div>
+      <div class="stat-card"><div class="stat-num b" id="mistake-recent-count">0</div><div class="stat-lbl">直近ミス候補</div></div>
+    </div>
+
+    <div class="mistake-actions">
+      <div class="mistake-card">
+        <div class="mistake-card-title">直近ミスを復習</div>
+        <div class="mistake-card-body" id="mistake-recent-meta">直近で落とした問題を最大12問で回します。</div>
+        <button class="inline-btn" onclick="startMistakeDeck('recent')">このセットを開始</button>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-card-title">頻出ミスを復習</div>
+        <div class="mistake-card-body" id="mistake-frequent-meta">3回以上間違えた問題だけを集めます。</div>
+        <button class="inline-btn" onclick="startMistakeDeck('frequent')">このセットを開始</button>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-card-title">最弱章を復習</div>
+        <div class="mistake-card-body" id="mistake-chapter-meta">章別ミスが多い章から優先して回します。</div>
+        <button class="inline-btn" onclick="startMistakeDeck('chapter')">このセットを開始</button>
+      </div>
+    </div>
+
+    <div class="sec-head">直近ミス</div>
+    <div class="mistake-list" id="mistake-recent-list"></div>
+
+    <div class="sec-head">3回以上ミス</div>
+    <div class="mistake-list" id="mistake-frequent-list"></div>
+
+    <div class="sec-head">章別ミス</div>
+    <div class="mistake-list" id="mistake-chapter-list"></div>
+  </div>
 </div>
 
-<script src="./generated/pdf_dataset.js"></script>
-<script src="./generated/ch14_blackletter_data.js"></script>
-<script src="./generated/ch14_written_data.js"></script>
-<script src="./generated/written_generated_data.js"></script>
+<script src="./generated/pdf_dataset.js?v=20260312-01"></script>
+<script src="./generated/ch14_blackletter_data.js?v=20260312-01"></script>
+<script src="./generated/blackletter_generated_data.js?v=20260312-01"></script>
+<script src="./generated/ch14_written_data.js?v=20260312-01"></script>
+<script src="./generated/written_generated_data.js?v=20260312-01"></script>
 <script>
 const PDF_NOTE_DATA = window.PDF_NOTE_DATA || null;
 const CH14_BLACKLETTER = window.CH14_BLACKLETTER || [];
+const BLACKLETTER_GENERATED = window.BLACKLETTER_GENERATED || [];
 const CH14_WRITTEN = window.CH14_WRITTEN || [];
 const WRITTEN_GENERATED_DATA = window.WRITTEN_GENERATED_DATA || [];
+const BLACKLETTER_DATA = [...CH14_BLACKLETTER, ...BLACKLETTER_GENERATED];
 const WRITTEN_DATA = [...CH14_WRITTEN, ...WRITTEN_GENERATED_DATA];
 const CHAPTERS = [
   { key: 'ch1', label: '第１章', title: '財務会計の基礎概念', color: '#c9a253' },
@@ -1375,6 +1564,18 @@ const WRITTEN_STUDY_QUESTIONS = WRITTEN_DATA.map((item) => ({
   exp: item.answer
 }));
 
+const BLACKLETTER_STUDY_QUESTIONS = BLACKLETTER_DATA.map((item) => ({
+  id: `mix_${item.id}`,
+  sourceId: item.id,
+  chapter: item.chapter,
+  type: 'fill',
+  q: `${item.title}\n${item.section}`,
+  sentence: item.sentence,
+  blanks: item.answers,
+  choices: item.choices,
+  exp: item.answers.join(' / ')
+}));
+
 const ALL_STUDY_QUESTIONS = [...QUESTIONS, ...WRITTEN_STUDY_QUESTIONS];
 
 function $id(id) {
@@ -1399,6 +1600,7 @@ const defaultState = () => ({
   qHistory: {},
   blackletterHistory: {},
   log: [],
+  mistakeLog: [],
   streak: 0,
   lastDate: null,
   passRate: 80,
@@ -1410,6 +1612,8 @@ const defaultState = () => ({
   flashSearch: '',
   flashDeckMode: 'all',
   flashRatings: {},
+  blackletterChapter: 'all',
+  markedQuestions: {},
   lastBlackletterMode: 'choice',
   lastWrittenMode: 'flash',
   writtenHistory: {}
@@ -1430,6 +1634,23 @@ function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
 function getQH(id) {
   if (!STATE.qHistory[id]) STATE.qHistory[id] = { tries: 0, correct: 0, lastResult: null };
   return STATE.qHistory[id];
+}
+
+function logMistake(id) {
+  if (!STATE.mistakeLog) STATE.mistakeLog = [];
+  STATE.mistakeLog.push({ id, at: Date.now() });
+  if (STATE.mistakeLog.length > 200) STATE.mistakeLog = STATE.mistakeLog.slice(-200);
+}
+
+function isMarkedQuestion(id) {
+  return Boolean(STATE.markedQuestions?.[id]);
+}
+
+function setMarkedQuestion(id, marked) {
+  if (!STATE.markedQuestions) STATE.markedQuestions = {};
+  if (marked) STATE.markedQuestions[id] = true;
+  else delete STATE.markedQuestions[id];
+  saveState();
 }
 
 function getBLH(id) {
@@ -1465,6 +1686,7 @@ function recordQ(id, ok) {
   h.tries += 1;
   if (ok) h.correct += 1;
   h.lastResult = ok ? 'ok' : 'ng';
+  if (!ok) logMistake(id);
   saveState();
 }
 
@@ -1501,24 +1723,96 @@ function getChapterLabel(key) {
   return ch ? `${ch.label} ${ch.title}` : '';
 }
 
+function getWrittenAttempts(id) {
+  const h = getWrittenH(id);
+  return h.flashViews + h.boldTries + h.fullTries;
+}
+
+function getWrittenSolved(id) {
+  const h = getWrittenH(id);
+  return h.boldCorrect > 0 || h.fullCorrect > 0;
+}
+
+function getTrackedTotals() {
+  return {
+    study: ALL_STUDY_QUESTIONS.length,
+    blackletter: BLACKLETTER_DATA.length
+  };
+}
+
+function getOverallCoverage() {
+  const studyTried = ALL_STUDY_QUESTIONS.filter((q) => getQH(q.id).tries > 0).length;
+  const blackletterTried = BLACKLETTER_DATA.filter((item) => getBLH(item.id).tries > 0).length;
+  const total = ALL_STUDY_QUESTIONS.length + BLACKLETTER_DATA.length;
+  const tried = studyTried + blackletterTried;
+  return { total, tried, studyTried, blackletterTried };
+}
+
+function getChapterSnapshot(chapterKey) {
+  const studyItems = ALL_STUDY_QUESTIONS.filter((q) => q.chapter === chapterKey);
+  const blackletterItems = BLACKLETTER_DATA.filter((item) => item.chapter === chapterKey);
+
+  const studyDone = studyItems.filter((q) => getQH(q.id).tries > 0).length;
+  const studyCorrect = studyItems.filter((q) => getQH(q.id).lastResult === 'ok').length;
+  const blackletterDone = blackletterItems.filter((item) => getBLH(item.id).tries > 0).length;
+  const blackletterCorrect = blackletterItems.filter((item) => getBLH(item.id).lastResult === 'ok').length;
+
+  const total = studyItems.length + blackletterItems.length;
+  const done = studyDone + blackletterDone;
+  const correct = studyCorrect + blackletterCorrect;
+  const pct = total ? Math.round(correct / total * 100) : 0;
+
+  return {
+    total,
+    done,
+    correct,
+    study: studyItems.length,
+    blackletter: blackletterItems.length,
+    pct
+  };
+}
+
+function getChapterMastery(snapshot) {
+  if (!snapshot.done) {
+    return { label: '未着手', color: 'var(--text3)', bg: 'transparent' };
+  }
+  const coverage = snapshot.total ? snapshot.done / snapshot.total : 0;
+  if (coverage < 0.25) {
+    return { label: '着手', color: 'var(--blue)', bg: 'var(--blue-d)' };
+  }
+  if (snapshot.pct < 60) {
+    return { label: '定着中', color: 'var(--red)', bg: 'var(--red-d)' };
+  }
+  if (snapshot.pct < 80 || coverage < 0.7) {
+    return { label: '安定化', color: 'var(--gold)', bg: 'var(--gold-d)' };
+  }
+  return { label: '仕上がり', color: 'var(--green)', bg: 'var(--green-d)' };
+}
+
 function getFilteredQuestionsByChapter(chapterKey, typeFilter = 'all') {
-  return ALL_STUDY_QUESTIONS.filter((q) => q.chapter === chapterKey && (typeFilter === 'all' || q.type === typeFilter));
+  return ALL_STUDY_QUESTIONS.filter((q) => {
+    if (q.chapter !== chapterKey) return false;
+    if (isGraduatedQuestion(q)) return false;
+    return typeFilter === 'all' || q.type === typeFilter;
+  });
+}
+
+function isGraduatedQuestion(q) {
+  return getQH(q.id).correct >= 3;
 }
 
 function getMasteredCount() {
   return ALL_STUDY_QUESTIONS.filter((q) => {
     const h = getQH(q.id);
-    return h.tries >= 2 && h.correct / h.tries >= 0.75;
+    return h.correct >= 3;
   }).length;
 }
 
 function getWeakChapters(limit = 3) {
   const data = CHAPTERS.map((ch) => {
-    const qs = ALL_STUDY_QUESTIONS.filter((q) => q.chapter === ch.key);
-    const tried = qs.filter((q) => getQH(q.id).tries > 0);
-    const correct = qs.filter((q) => getQH(q.id).lastResult === 'ok').length;
-    const pct = tried.length ? Math.round(correct / tried.length * 100) : 0;
-    return { ...ch, total: qs.length, tried: tried.length, pct };
+    const snapshot = getChapterSnapshot(ch.key);
+    const pct = snapshot.done ? Math.round(snapshot.correct / snapshot.done * 100) : 0;
+    return { ...ch, total: snapshot.total, tried: snapshot.done, pct, mastery: getChapterMastery(snapshot) };
   }).filter((ch) => ch.tried > 0);
   return data.sort((a, b) => a.pct - b.pct || a.tried - b.tried).slice(0, limit);
 }
@@ -1533,9 +1827,124 @@ function getSuggestedSet() {
   }
   const weak = getWeakChapters(1)[0];
   if (weak) {
-    return { title: '苦手章を重点復習', body: `${weak.label} ${weak.title} の正答率は ${weak.pct}% です。`, action: () => goStudyChapter(weak.key) };
+    return { title: '苦手章を重点復習', body: `${weak.label} ${weak.title} は現在「${weak.mastery.label}」です。`, action: () => goStudyChapter(weak.key) };
   }
   return { title: '全体演習へ', body: '全体の正答率が安定しています。全問ランダムで維持確認に進めます。', action: () => goStudy() };
+}
+
+function getMistakeQuestionMap() {
+  return new Map(ALL_STUDY_QUESTIONS.map((q) => [q.id, q]));
+}
+
+function getMistakeCount(q) {
+  const h = getQH(q.id);
+  return Math.max(0, h.tries - h.correct);
+}
+
+function getRecentMistakeQuestions(limit = 12) {
+  const questionMap = getMistakeQuestionMap();
+  const seen = new Set();
+  const source = [...(STATE.mistakeLog || [])].reverse();
+  const picked = [];
+  source.forEach((entry) => {
+    const q = questionMap.get(entry.id);
+    if (!q || seen.has(q.id)) return;
+    seen.add(q.id);
+    picked.push({ ...q, mistakeAt: entry.at });
+  });
+  if (picked.length) return picked.slice(0, limit);
+
+  return ALL_STUDY_QUESTIONS
+    .filter((q) => getQH(q.id).lastResult === 'ng')
+    .sort((a, b) => getMistakeCount(b) - getMistakeCount(a) || getQH(b.id).tries - getQH(a.id).tries)
+    .slice(0, limit);
+}
+
+function getFrequentMistakeQuestions(minMistakes = 3) {
+  return ALL_STUDY_QUESTIONS
+    .filter((q) => getMistakeCount(q) >= minMistakes)
+    .sort((a, b) => getMistakeCount(b) - getMistakeCount(a) || getQH(b.id).tries - getQH(a.id).tries);
+}
+
+function getOpenMistakeQuestions() {
+  return ALL_STUDY_QUESTIONS
+    .filter((q) => getQH(q.id).lastResult === 'ng')
+    .sort((a, b) => getMistakeCount(b) - getMistakeCount(a) || getQH(b.id).tries - getQH(a.id).tries);
+}
+
+function getChapterMistakeStats() {
+  return CHAPTERS.map((ch) => {
+    const qs = ALL_STUDY_QUESTIONS.filter((q) => q.chapter === ch.key);
+    const open = qs.filter((q) => getQH(q.id).lastResult === 'ng');
+    const mistakeTotal = qs.reduce((sum, q) => sum + getMistakeCount(q), 0);
+    return { ...ch, questions: qs, open, mistakeTotal };
+  })
+    .filter((ch) => ch.open.length || ch.mistakeTotal)
+    .sort((a, b) => b.open.length - a.open.length || b.mistakeTotal - a.mistakeTotal);
+}
+
+function formatMistakeTime(ts) {
+  if (!ts) return '履歴なし';
+  const d = new Date(ts);
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function startAdhocQuiz(name, pool) {
+  if (!pool.length) return;
+  _selectedSet = { key: `adhoc-${Date.now()}`, name, pool: shuffle([...pool]) };
+  showScreen('quiz');
+  startQuiz();
+}
+
+function startMistakeDeck(kind, chapterKey = '') {
+  if (kind === 'recent') {
+    startAdhocQuiz('ミス帳: 直近ミス', getRecentMistakeQuestions(12));
+    return;
+  }
+  if (kind === 'frequent') {
+    startAdhocQuiz('ミス帳: 3回以上ミス', getFrequentMistakeQuestions());
+    return;
+  }
+  if (kind === 'chapter') {
+    const chapterStats = getChapterMistakeStats();
+    const target = chapterKey ? chapterStats.find((ch) => ch.key === chapterKey) : chapterStats[0];
+    if (!target) return;
+    startAdhocQuiz(`ミス帳: ${target.label} ${target.title}`, target.open);
+  }
+}
+
+function getResultNextAction() {
+  if (_wrongThisSession.length) {
+    return {
+      title: `今回の誤答を ${_wrongThisSession.length}問 復習`,
+      body: '今のセッションで落とした問題だけをもう一周します。',
+      action: () => retryWrong()
+    };
+  }
+
+  const recentMistakes = getRecentMistakeQuestions(12);
+  if (recentMistakes.length) {
+    return {
+      title: `ミス帳の直近ミスを ${recentMistakes.length}問`,
+      body: '最近つまずいた問題を短いセットで回します。',
+      action: () => startMistakeDeck('recent')
+    };
+  }
+
+  const weakChapter = getWeakChapters(1)[0];
+  if (weakChapter) {
+    return {
+      title: `${weakChapter.label} の章横断復習へ`,
+      body: `${weakChapter.title} を含む苦手寄りのチャレンジに進みます。`,
+      action: () => goStudyChapter(weakChapter.key)
+    };
+  }
+
+  return {
+    title: '全問ランダムで維持確認',
+    body: '大きな取りこぼしは見えていません。全体を軽く回して維持します。',
+    action: () => goStudy()
+  };
 }
 
 function persistSettingsFromUI() {
@@ -1549,7 +1958,7 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
   $id(id).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
-  const navMap = { home: 'nav-home', flash: 'nav-flash', stats: 'nav-stats' };
+  const navMap = { home: 'nav-home', flash: 'nav-flash', mistakes: 'nav-mistakes', stats: 'nav-stats' };
   if (navMap[id]) $id(navMap[id]).classList.add('active');
   if (id === 'home') renderHome();
 }
@@ -1558,8 +1967,9 @@ function renderSummary() {
   const summary = $id('summary-grid');
   const weak = getWeakChapters(2);
   const suggestion = getSuggestedSet();
-  const totalQuestions = ALL_STUDY_QUESTIONS.length;
-  const tried = ALL_STUDY_QUESTIONS.filter((q) => getQH(q.id).tries > 0).length;
+  const coverage = getOverallCoverage();
+  const remaining = Math.max(0, coverage.total - coverage.tried);
+  const coveragePct = coverage.total ? Math.round(coverage.tried / coverage.total * 100) : 0;
   const flashWeak = Object.entries(STATE.flashRatings || {}).filter(([, v]) => v === 'nope').length;
   const pdfStats = PDF_NOTE_DATA ? `${PDF_NOTE_DATA.chapter_count}章 / ${PDF_NOTE_DATA.pdf_count}分割PDF` : '未読込';
 
@@ -1573,10 +1983,10 @@ function renderSummary() {
     },
     {
       kicker: 'Coverage',
-      title: `進捗 ${tried} / ${totalQuestions}`,
-      body: tried ? `全${totalQuestions}問のうち ${Math.round(tried / totalQuestions * 100)}% を確認済みです。` : 'まだ未挑戦です。まずは1章だけでも開始してください。',
-      cta: tried ? '記録を見る' : '学習を始める',
-      action: tried ? () => { showScreen('stats'); renderStats(); } : () => goStudy()
+      title: remaining ? `残り ${remaining}件` : '残り 0件',
+      body: coverage.tried ? `全${coverage.total}件のうち ${coverage.tried}件を確認済みです。進捗は ${coveragePct}% です。` : 'まだ未挑戦です。まずは1章だけでも開始してください。',
+      cta: coverage.tried ? '記録を見る' : '学習を始める',
+      action: coverage.tried ? () => { showScreen('stats'); renderStats(); } : () => goStudy()
     },
     {
       kicker: 'Flash',
@@ -1615,6 +2025,7 @@ function renderHome() {
 
   let totalTries = 0;
   ALL_STUDY_QUESTIONS.forEach((q) => { totalTries += getQH(q.id).tries; });
+  BLACKLETTER_DATA.forEach((item) => { totalTries += getBLH(item.id).tries; });
   $id('hs-mastered').textContent = getMasteredCount();
   $id('hs-total-tries').textContent = totalTries;
   $id('hs-streak').textContent = STATE.streak;
@@ -1632,25 +2043,30 @@ function renderHome() {
     chapterList.innerHTML = '<div class="empty-state">該当する章がありません。</div>';
   } else {
     filtered.forEach((ch) => {
-      const qs = ALL_STUDY_QUESTIONS.filter((q) => q.chapter === ch.key);
-      const done = qs.filter((q) => getQH(q.id).tries > 0).length;
-      const correct = qs.filter((q) => getQH(q.id).lastResult === 'ok').length;
-      const pct = qs.length ? Math.round(correct / qs.length * 100) : 0;
+      const snapshot = getChapterSnapshot(ch.key);
+      const mastery = getChapterMastery(snapshot);
+      const remaining = Math.max(0, snapshot.total - snapshot.done);
+      const coveragePct = snapshot.total ? Math.round(snapshot.done / snapshot.total * 100) : 0;
       const row = document.createElement('div');
       row.className = 'ch-row';
       row.onclick = () => goStudyChapter(ch.key);
       row.innerHTML = `
         <div class="ch-color" style="background:${ch.color}"></div>
         <div class="ch-info">
-          <div class="ch-label">${ch.label}</div>
-          <div class="ch-name">${ch.title}</div>
+          <div class="ch-head">
+            <div>
+              <div class="ch-label">${ch.label}</div>
+              <div class="ch-name">${ch.title}</div>
+            </div>
+            <div class="mastery-badge" style="color:${mastery.color};background:${mastery.bg}">${mastery.label}</div>
+          </div>
           <div class="ch-stats">
-            <span class="ch-stat">問題数 <span>${qs.length}</span></span>
-            <span class="ch-stat">挑戦済 <span>${done}</span></span>
-            <span class="ch-stat">直近正解率 <span>${pct}%</span></span>
+            <span class="ch-stat">残り <span>${remaining}</span></span>
+            <span class="ch-stat">確認済 <span>${snapshot.done} / ${snapshot.total}</span></span>
+            <span class="ch-stat">正解率 <span>${snapshot.pct}%</span></span>
           </div>
         </div>
-        <div class="ch-progress"><div class="ch-progress-fill" style="width:${pct}%;background:${ch.color}"></div></div>
+        <div class="ch-progress"><div class="ch-progress-fill" style="width:${coveragePct}%;background:${ch.color}"></div></div>
       `;
       chapterList.appendChild(row);
     });
@@ -1717,11 +2133,53 @@ function setQuestionTypeFilter(type) {
 
 function buildQsetGrid(preselect = '') {
   document.querySelectorAll('[data-type-filter]').forEach((btn) => btn.classList.toggle('active', btn.dataset.typeFilter === _questionTypeFilter));
-  $id('qset-summary').textContent = _questionTypeFilter === 'all' ? '出題形式を絞り込めます。' : `${_questionTypeFilter === 'select' ? '選択問題' : '穴埋め問題'}だけを出題します。`;
+  $id('qset-summary').textContent = _questionTypeFilter === 'all'
+    ? '通常セットでは3回正解した問題を自動で外し、必要なときだけ全問復習で戻せます。'
+    : `${_questionTypeFilter === 'select' ? '選択問題' : _questionTypeFilter === 'fill' ? '穴埋め問題' : '記述問題'}だけを出題します。`;
 
   const mkPool = (chapterKey) => getFilteredQuestionsByChapter(chapterKey, _questionTypeFilter);
-  const allPool = ALL_STUDY_QUESTIONS.filter((q) => _questionTypeFilter === 'all' || q.type === _questionTypeFilter);
-  const wrongPool = allPool.filter((q) => {
+  const mkMixedPool = (chapterKey = '') => {
+    const baseStudy = chapterKey
+      ? ALL_STUDY_QUESTIONS.filter((q) => q.chapter === chapterKey && !isGraduatedQuestion(q))
+      : ALL_STUDY_QUESTIONS.filter((q) => !isGraduatedQuestion(q));
+    const baseBlack = chapterKey
+      ? BLACKLETTER_STUDY_QUESTIONS.filter((q) => q.chapter === chapterKey)
+      : BLACKLETTER_STUDY_QUESTIONS;
+    return shuffle([...baseStudy, ...baseBlack]);
+  };
+  const mkChapterChallengePool = (limit = 12) => {
+    const basePool = _questionTypeFilter === 'all'
+      ? mkMixedPool()
+      : shuffle([...allPool]);
+    const byChapter = new Map();
+    basePool.forEach((q) => {
+      if (!byChapter.has(q.chapter)) byChapter.set(q.chapter, []);
+      byChapter.get(q.chapter).push(q);
+    });
+    const weakChapterKeys = new Set(getWeakChapters(3).map((ch) => ch.key));
+
+    const picked = [];
+    byChapter.forEach((items) => {
+      if (items.length && picked.length < limit) picked.push(items[0]);
+    });
+    if (picked.length >= limit) return shuffle(picked.slice(0, limit));
+
+    const usedIds = new Set(picked.map((q) => q.id));
+    const rest = basePool.filter((q) => !usedIds.has(q.id));
+    const weakRest = rest.filter((q) => weakChapterKeys.has(q.chapter));
+    const otherRest = rest.filter((q) => !weakChapterKeys.has(q.chapter));
+    return shuffle([...picked, ...weakRest, ...otherRest].slice(0, limit));
+  };
+  const allPool = ALL_STUDY_QUESTIONS.filter((q) => !isGraduatedQuestion(q) && (_questionTypeFilter === 'all' || q.type === _questionTypeFilter));
+  const allStudyPool = ALL_STUDY_QUESTIONS.filter((q) => !isGraduatedQuestion(q));
+  const reviewAllPool = ALL_STUDY_QUESTIONS.filter((q) => _questionTypeFilter === 'all' || q.type === _questionTypeFilter);
+  const mistakePool = allPool.filter((q) => {
+    const h = getQH(q.id);
+    return h.tries > 0 && h.lastResult === 'ng';
+  });
+  const markedPool = ALL_STUDY_QUESTIONS.filter((q) => isMarkedQuestion(q.id) && (_questionTypeFilter === 'all' || q.type === _questionTypeFilter));
+  const wrongPool = ALL_STUDY_QUESTIONS.filter((q) => {
+    if (_questionTypeFilter !== 'all' && q.type !== _questionTypeFilter) return false;
     const h = getQH(q.id);
     return h.tries === 0 || h.lastResult === 'ng';
   });
@@ -1729,6 +2187,11 @@ function buildQsetGrid(preselect = '') {
 
   const sets = [
     { key: 'all', icon: '🎲', name: '全問ランダム', pool: shuffle(allPool), meta: `${allPool.length}問` },
+    { key: 'review-all', icon: '🗂️', name: '全問復習', pool: shuffle(reviewAllPool), meta: `${reviewAllPool.length}問 / 卒業済み含む` },
+    { key: 'challenge', icon: '🏁', name: '章横断チャレンジ', pool: mkChapterChallengePool(), meta: `${Math.min(12, _questionTypeFilter === 'all' ? allStudyPool.length + BLACKLETTER_STUDY_QUESTIONS.length : allPool.length)}問` },
+    { key: 'mixed', icon: '🧩', name: '混合演習', pool: _questionTypeFilter === 'all' ? mkMixedPool() : [], meta: _questionTypeFilter === 'all' ? `${allStudyPool.length + BLACKLETTER_STUDY_QUESTIONS.length}問` : '全形式のみ' },
+    { key: 'mistakes', icon: '🩹', name: 'ミスだけ再出題', pool: shuffle(mistakePool), meta: mistakePool.length ? `${mistakePool.length}問` : '対象なし' },
+    { key: 'marked', icon: '☑️', name: 'チェック済み', pool: shuffle(markedPool), meta: markedPool.length ? `${markedPool.length}問` : '対象なし' },
     { key: 'wrong', icon: '🔁', name: '未正解のみ', pool: shuffle(wrongPool), meta: wrongPool.length ? `${wrongPool.length}問` : '対象なし' },
   ];
 
@@ -1743,6 +2206,16 @@ function buildQsetGrid(preselect = '') {
   }
 
   CHAPTERS.forEach((ch) => {
+    if (_questionTypeFilter === 'all') {
+      const mixedPool = mkMixedPool(ch.key);
+      sets.push({
+        key: `mixed-${ch.key}`,
+        icon: '🧩',
+        name: `${ch.label} ミックス演習`,
+        pool: mixedPool,
+        meta: `${mixedPool.length}問`
+      });
+    }
     const pool = shuffle(mkPool(ch.key));
     sets.push({
       key: ch.key,
@@ -1849,11 +2322,22 @@ function renderQuestion() {
   card.className = `q-card ${q.type}-card`;
   const ch = CHAPTERS.find((item) => item.key === q.chapter);
   card.innerHTML = `
-    <div class="ch-tag">${ch ? ch.label + ' ' + ch.title : ''}</div>
-    <div class="type-pill ${q.type}">${q.type === 'select' ? '選択問題' : q.type === 'fill' ? '穴埋め問題' : '記述問題'}</div>
+    <div class="q-card-tools">
+      <div>
+        <div class="ch-tag">${ch ? ch.label + ' ' + ch.title : ''}</div>
+        <div class="type-pill ${q.type}">${q.type === 'select' ? '選択問題' : q.type === 'fill' ? '穴埋め問題' : '記述問題'}</div>
+      </div>
+      <label class="mark-toggle">
+        <input type="checkbox" id="mark-question-toggle" ${isMarkedQuestion(q.id) ? 'checked' : ''} onchange="toggleQuestionMark()">
+        <span>後で確認</span>
+      </label>
+    </div>
     <div class="q-text">${q.q.replace(/\n/g, '<br>')}</div>
     <div id="q-input-area"></div>
     <div class="feedback" id="fb"></div>
+    <div class="quiz-inline-actions">
+      <button class="ghost-btn" id="skip-btn" onclick="skipQuestion()">スキップ</button>
+    </div>
     <button class="next-btn" id="next-btn" onclick="nextQuestion()">次の問題へ →</button>
   `;
   wrap.appendChild(card);
@@ -1907,7 +2391,7 @@ function renderWrittenStudy(q) {
   const parts = getAnswerParts(q.answer);
   const hints = parts.slice(0, _studyWrittenHintStep);
   area.innerHTML = `
-    ${hints.length ? `<div class="written-hints">${hints.map((hint) => `<div class="written-hint">${hint.label ? `${hint.label}<br>` : ''}${hint.text.replace(/\n/g, '<br>')}</div>`).join('')}</div>` : ''}
+    ${hints.length ? `<div class="written-hints">${hints.map((hint) => `<div class="written-hint">${hint.label ? `${hint.label}<br>` : ''}${buildWrittenHintPreview(hint.text).replace(/\n/g, '<br>')}</div>`).join('')}</div>` : ''}
     ${parts.map((part, index) => `
       <div class="field-label">${parts.length > 1 ? `解答 ${part.label || index + 1}` : '解答'}</div>
       <textarea class="written-textarea" id="study-written-input-${index}" placeholder="ここに解答全文を入力"></textarea>
@@ -2040,6 +2524,12 @@ function recordAnswer(id, ok) {
   saveState();
 }
 
+function toggleQuestionMark() {
+  const q = _pool[_cur];
+  const checked = $id('mark-question-toggle').checked;
+  setMarkedQuestion(q.id, checked);
+}
+
 function showFb(type, title, body) {
   const fb = $id('fb');
   fb.className = `feedback show ${type}`;
@@ -2047,6 +2537,13 @@ function showFb(type, title, body) {
 }
 
 function showNextBtn() { $id('next-btn').className = 'next-btn show'; }
+
+function skipQuestion() {
+  if (_answered || _pool.length <= 1) return;
+  const [skipped] = _pool.splice(_cur, 1);
+  _pool.push(skipped);
+  renderQuestion();
+}
 
 function nextQuestion() {
   _cur += 1;
@@ -2099,6 +2596,11 @@ function finishQuiz() {
   $id('r-title').textContent = title;
   $id('r-msg').textContent = msg;
   $id('retry-wrong-btn').style.display = _wrongThisSession.length ? '' : 'none';
+  const nextAction = getResultNextAction();
+  $id('result-next-title').textContent = nextAction.title;
+  $id('result-next-body').textContent = nextAction.body;
+  $id('result-next-btn').onclick = nextAction.action;
+  $id('result-next-action').style.display = '';
   showScreen('result');
   if (passed) triggerConfetti(pct);
 }
@@ -2182,6 +2684,9 @@ function renderFlash() {
 
   const card = _flashFilteredPool[_fCur];
   const total = _flashFilteredPool.length;
+  const plainTerm = String(card.term || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '');
+  const plainDef = String(card.def || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '');
+  const isLongCard = plainTerm.length > 42 || plainDef.length > 160 || plainTerm.includes('\n');
   $id('flash-count').textContent = `${_fCur + 1} / ${total}`;
   $id('fpl').textContent = `${_fCur + 1} / ${total}`;
   $id('f-bar').style.width = `${(_fCur / total) * 100}%`;
@@ -2190,16 +2695,16 @@ function renderFlash() {
   $id('fs-nope').textContent = _fNope;
   const ch = CHAPTERS.find((item) => item.key === card.chapter);
   $id('flash-stage').innerHTML = `
-    <div class="flash-card" onclick="flipFlash()">
+    <div class="flash-card${isLongCard ? ' long' : ''}" onclick="flipFlash()">
       <div class="flash-inner" id="flash-inner">
-        <div class="flash-face flash-front">
+        <div class="flash-face flash-front${isLongCard ? ' long' : ''}">
           <div class="flash-hint-txt">TAP TO FLIP</div>
-          <div class="flash-term-txt">${card.term}</div>
+          <div class="flash-term-txt${isLongCard ? ' long' : ''}">${card.term}</div>
           <div class="flash-ch-tag">${ch ? ch.label : ''}</div>
         </div>
-        <div class="flash-face flash-back">
+        <div class="flash-face flash-back${isLongCard ? ' long' : ''}">
           <div class="flash-hint-txt">定義</div>
-          <div class="flash-def-txt">${card.def}</div>
+          <div class="flash-def-txt${isLongCard ? ' long' : ''}">${card.def}</div>
         </div>
       </div>
     </div>
@@ -2303,6 +2808,20 @@ function getAnswerParts(answer) {
 
 function splitAnswerHints(answer) {
   return answer.split(/(?<=。)/).map((part) => part.trim()).filter(Boolean);
+}
+
+function buildWrittenHintPreview(text) {
+  const plain = String(text || '').replace(/[ \t　]+/g, ' ').trim();
+  if (!plain) return '';
+  const tokens = plain
+    .replace(/[、。.,()（）]/g, ' ')
+    .split(/\s+/)
+    .map((token) => token.trim())
+    .filter((token) => token.length >= 2)
+    .filter((token) => !/^(これ|それ|ため|こと|もの|より|及び|また|場合|当該|する|した|して|ある|いる)$/u.test(token));
+  const unique = [...new Set(tokens)];
+  if (!unique.length) return 'キーワードを思い出してください。';
+  return `キーワード: ${unique.slice(0, 3).join(' / ')}`;
 }
 
 function renderWrittenHighlightedAnswer(item) {
@@ -2424,7 +2943,7 @@ function renderWritten() {
   $id('written-stage').innerHTML = `
     <div class="written-card">
       <div class="written-question">${item.question}</div>
-      ${hints.length ? `<div class="written-hints">${hints.map((hint) => `<div class="written-hint">${hint.label ? `${hint.label}<br>` : ''}${hint.text.replace(/\n/g, '<br>')}</div>`).join('')}</div>` : ''}
+      ${hints.length ? `<div class="written-hints">${hints.map((hint) => `<div class="written-hint">${hint.label ? `${hint.label}<br>` : ''}${buildWrittenHintPreview(hint.text).replace(/\n/g, '<br>')}</div>`).join('')}</div>` : ''}
       ${parts.map((part, index) => `
         <div class="field-label">${parts.length > 1 ? `解答 ${part.label || index + 1}` : '解答'}</div>
         <textarea class="written-textarea" id="written-full-input-${index}" placeholder="ここに解答全文を入力"></textarea>
@@ -2499,9 +3018,9 @@ function nextWritten() {
       <div class="panel" style="text-align:center">
         <div style="font-size:36px;margin-bottom:16px">📚</div>
         <div style="font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;margin-bottom:8px">記述トレーニング完了</div>
-        <div style="font-size:13px;color:var(--text2);line-height:1.8">全章の問題と解答を一巡しました。</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.8">現在の記述デッキを一巡しました。</div>
         <div class="inline-actions" style="justify-content:center;margin-top:18px">
-          <button class="inline-btn" onclick="goWritten()">同じ章でもう一度</button>
+          <button class="inline-btn" onclick="goWritten()">もう一度</button>
         </div>
       </div>
     `;
@@ -2523,6 +3042,30 @@ let _blMode = STATE.lastBlackletterMode || 'choice';
 let _blAnswered = false;
 let _blOk = 0;
 let _blNg = 0;
+
+function initBlackletterFilters() {
+  const select = $id('bl-chapter-filter');
+  select.innerHTML = `<option value="all">全章</option>${CHAPTERS.map((ch) => `<option value="${ch.key}">${ch.label} ${ch.title}</option>`).join('')}`;
+  select.value = STATE.blackletterChapter || 'all';
+}
+
+function getBaseBlackletterPool() {
+  return shuffle([...BLACKLETTER_DATA]);
+}
+
+function applyBlackletterFilter(resetStats = true) {
+  if (resetStats) {
+    _blOk = 0;
+    _blNg = 0;
+  }
+  const chapter = $id('bl-chapter-filter').value || 'all';
+  STATE.blackletterChapter = chapter;
+  saveState();
+
+  _blPool = getBaseBlackletterPool().filter((item) => chapter === 'all' || item.chapter === chapter);
+  _blCur = 0;
+  renderBlackletter();
+}
 
 function renderBlackletterSentence(item, mode) {
   let sentence = item.sentence;
@@ -2552,7 +3095,7 @@ function getBlackletterChoices(item) {
   });
 
   const distractorPool = [];
-  CH14_BLACKLETTER.forEach((entry) => {
+  BLACKLETTER_DATA.forEach((entry) => {
     [...entry.choices, ...entry.answers].forEach((choice) => {
       if (!seen.has(choice) && !item.answers.includes(choice)) distractorPool.push(choice);
     });
@@ -2567,13 +3110,9 @@ function getBlackletterChoices(item) {
 }
 
 function goBlackletter() {
-  _blPool = [...CH14_BLACKLETTER];
-  _blCur = 0;
-  _blAnswered = false;
-  _blOk = 0;
-  _blNg = 0;
+  initBlackletterFilters();
   showScreen('blackletter');
-  renderBlackletter();
+  applyBlackletterFilter(true);
 }
 
 function setBlackletterMode(mode) {
@@ -2641,13 +3180,15 @@ function renderBlackletter() {
 
   const item = _blPool[_blCur];
   const total = _blPool.length;
+  const selectedChapter = $id('bl-chapter-filter').value || 'all';
+  const chapterLabel = selectedChapter === 'all' ? '全章ミックス' : getChapterLabel(selectedChapter);
   _blAnswered = false;
   $id('bl-count').textContent = `${_blCur + 1} / ${total}`;
   $id('bl-progress-label').textContent = `${_blCur + 1} / ${total}`;
   $id('bl-bar').style.width = `${(_blCur / total) * 100}%`;
   $id('bl-ok').textContent = _blOk;
   $id('bl-ng').textContent = _blNg;
-  $id('bl-meta').textContent = _blMode === 'choice' ? '赤字語を択一で補完' : '赤字語を直接入力して確認';
+  $id('bl-meta').textContent = `${chapterLabel} / ${total}題 / ${_blMode === 'choice' ? '赤字語を択一で補完' : '赤字語を直接入力して確認'}`;
   $id('bl-fb').className = 'feedback';
   $id('bl-fb').innerHTML = '';
   $id('bl-next').className = 'next-btn';
@@ -2663,7 +3204,7 @@ function renderBlackletter() {
 
   $id('bl-stage').innerHTML = `
     <div class="bl-card">
-      <div class="bl-source">第14章 金融商品 / ${item.title} / p.${item.page}</div>
+      <div class="bl-source">${getChapterLabel(item.chapter)} / ${item.title}${item.page ? ` / p.${item.page}` : ''}</div>
       <div class="bl-title">${item.title}</div>
       <div class="bl-section">${item.section}</div>
       <div class="bl-sentence">${sentenceHtml}</div>
@@ -2748,7 +3289,7 @@ function nextBlackletter() {
           ／ 不正解 <strong style="color:var(--red)">${_blNg}</strong>
         </div>
         <div class="inline-actions" style="justify-content:center;margin-top:18px">
-          <button class="inline-btn" onclick="goBlackletter()">同じ章でもう一度</button>
+          <button class="inline-btn" onclick="applyBlackletterFilter(true)">同じ条件でもう一度</button>
         </div>
       </div>
     `;
@@ -2809,6 +3350,91 @@ function renderStats() {
       </div>
     `;
   }).join('');
+}
+
+function renderMistakeQuestionList(items, emptyText, options = {}) {
+  if (!items.length) return `<div class="mistake-empty">${emptyText}</div>`;
+  return items.map((q) => {
+    const h = getQH(q.id);
+    const ch = CHAPTERS.find((item) => item.key === q.chapter);
+    const mistakeCount = getMistakeCount(q);
+    return `
+      <div class="mistake-item">
+        <div class="mistake-item-head">
+          <div>
+            <div class="mistake-item-title">${ch ? `${ch.label} ${ch.title}` : '章未設定'}</div>
+            <div class="mistake-item-meta">
+              <span>誤答 ${mistakeCount}回</span>
+              <span>挑戦 ${h.tries}回</span>
+              ${q.mistakeAt ? `<span>直近 ${formatMistakeTime(q.mistakeAt)}</span>` : ''}
+            </div>
+          </div>
+          <div class="mistake-badges">
+            ${h.lastResult === 'ng' ? `<span class="mistake-badge" style="color:var(--red);background:var(--red-d)">未解消</span>` : ''}
+            ${isMarkedQuestion(q.id) ? `<span class="mistake-badge" style="color:var(--gold);background:var(--gold-d)">チェック済み</span>` : ''}
+          </div>
+        </div>
+        <div class="mistake-item-text">${escapeHtml(q.q.slice(0, 120))}${q.q.length > 120 ? '…' : ''}</div>
+        <div class="mistake-item-actions">
+          <button class="inline-btn" onclick="startAdhocQuiz('ミス帳: 個別確認', [ALL_STUDY_QUESTIONS.find((item) => item.id === '${q.id}')].filter(Boolean))">この問題を開く</button>
+          ${options.showChapterButton !== false ? `<button class="ghost-btn" onclick="startMistakeDeck('chapter', '${q.chapter}')">${ch ? `${ch.label}を復習` : '章を復習'}</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMistakes() {
+  const openQuestions = getOpenMistakeQuestions();
+  const recentQuestions = getRecentMistakeQuestions(12);
+  const frequentQuestions = getFrequentMistakeQuestions();
+  const chapterStats = getChapterMistakeStats();
+  const topChapter = chapterStats[0];
+
+  $id('mistake-open-count').textContent = openQuestions.length;
+  $id('mistake-frequent-count').textContent = frequentQuestions.length;
+  $id('mistake-recent-count').textContent = recentQuestions.length;
+  $id('mistake-recent-meta').textContent = recentQuestions.length
+    ? `直近で落とした ${recentQuestions.length}問を最大12問で回します。`
+    : '直近ミスがまだないため、現在の未解消ミスから組みます。';
+  $id('mistake-frequent-meta').textContent = frequentQuestions.length
+    ? `${frequentQuestions.length}問が3回以上ミスです。定着確認に向いています。`
+    : '3回以上ミスした問題はまだありません。';
+  $id('mistake-chapter-meta').textContent = topChapter
+    ? `${topChapter.label} ${topChapter.title} に未解消ミスが ${topChapter.open.length}問あります。`
+    : '章別ミスはまだ蓄積していません。';
+
+  $id('mistake-recent-list').innerHTML = renderMistakeQuestionList(
+    recentQuestions,
+    '直近ミスはまだありません。学習で不正解が出るとここに並びます。'
+  );
+  $id('mistake-frequent-list').innerHTML = renderMistakeQuestionList(
+    frequentQuestions,
+    '3回以上ミスした問題はまだありません。',
+    { showChapterButton: false }
+  );
+  $id('mistake-chapter-list').innerHTML = chapterStats.length
+    ? chapterStats.map((ch) => `
+      <div class="mistake-item">
+        <div class="mistake-item-head">
+          <div>
+            <div class="mistake-item-title">${ch.label} ${ch.title}</div>
+            <div class="mistake-item-meta">
+              <span>未解消 ${ch.open.length}問</span>
+              <span>累計ミス ${ch.mistakeTotal}回</span>
+            </div>
+          </div>
+          <div class="mistake-badges">
+            <span class="mistake-badge" style="color:var(--blue);background:var(--blue-d)">章別復習</span>
+          </div>
+        </div>
+        <div class="mistake-item-text">${ch.open.length ? `未解消ミスのある問題を中心に ${ch.open.length}問 回せます。` : '現在は未解消ミスはありません。'}</div>
+        <div class="mistake-item-actions">
+          <button class="inline-btn" onclick="startMistakeDeck('chapter', '${ch.key}')">${ch.label}を開始</button>
+        </div>
+      </div>
+    `).join('')
+    : '<div class="mistake-empty">章別ミスはまだありません。</div>';
 }
 
 function triggerConfetti(pct) {
@@ -2969,6 +3595,7 @@ function initApp() {
   syncControlsFromState();
   bindPersistentControls();
   initFlashFilters();
+  initBlackletterFilters();
   renderHome();
 }
 
