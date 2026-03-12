@@ -87,13 +87,51 @@ body::before {
 }
 #home { padding-top: 28px; }
 .home-hero {
-  text-align: center;
-  padding: 42px 0 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, .9fr);
+  gap: 16px;
+  align-items: stretch;
+  padding: 0 0 22px;
   border-bottom: 1px solid var(--border);
 }
-.home-eyebrow { font-size: 10px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
-.home-title { font-family: 'Shippori Mincho', serif; font-size: clamp(24px, 5vw, 34px); font-weight: 800; line-height: 1.35; letter-spacing: 2px; margin-bottom: 10px; }
-.home-sub { font-size: 13px; color: var(--text2); line-height: 1.8; }
+.home-hero-main,
+.home-hero-side {
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(250,245,237,.9));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(84, 60, 29, .05);
+}
+.home-hero-main { padding: 26px 24px; }
+.home-hero-side { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.home-eyebrow { font-size: 10px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+.home-title { font-family: 'Shippori Mincho', serif; font-size: clamp(24px, 5vw, 34px); font-weight: 800; line-height: 1.28; letter-spacing: 2px; margin-bottom: 10px; }
+.home-sub { font-size: 13px; color: var(--text2); line-height: 1.8; max-width: 42ch; }
+.home-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.home-hero-note {
+  font-size: 11px;
+  color: var(--text3);
+  line-height: 1.7;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.hero-side-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+.hero-side-value {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-side-text {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+}
 .panel {
   background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(250,245,237,.9));
   border: 1px solid var(--border);
@@ -106,7 +144,7 @@ body::before {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
-.toolbar-grid { margin: 22px 0; grid-template-columns: 1.1fr 1fr 1fr; }
+.toolbar-grid { margin: 18px 0 14px; grid-template-columns: 1fr 1fr 1.15fr; }
 .field-label { display: block; font-size: 11px; color: var(--text3); margin-bottom: 8px; letter-spacing: 1px; }
 .pass-line { display: flex; align-items: center; gap: 10px; }
 .pass-input {
@@ -125,18 +163,18 @@ body::before {
 .search-input, .select-input { width: 100%; font-size: 12px; padding: 10px 12px; background: var(--surface2); }
 .setting-note, .panel-note { font-size: 11px; color: var(--text3); line-height: 1.7; }
 .panel-title { font-size: 12px; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
-.summary-grid { margin: 0 0 24px; }
+.summary-grid { margin: 0 0 16px; grid-template-columns: repeat(2, 1fr); }
 .summary-card, .stat-card, .mode-card, .qset-btn, .q-card, .ca-item, .qs-item, .log-item, .flash-card, .result-wrap, .mistake-card, .mistake-item {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: 0 10px 24px rgba(84, 60, 29, .05);
 }
-.summary-card, .stat-card { border-radius: 8px; padding: 16px; }
+.summary-card, .stat-card { border-radius: 8px; padding: 14px 16px; }
 .summary-kicker, .stat-lbl { font-size: 10px; color: var(--text3); letter-spacing: 2px; margin-bottom: 6px; }
 .summary-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
 .summary-body { font-size: 12px; color: var(--text2); line-height: 1.8; }
 .summary-cta { margin-top: 12px; }
-.stats-row { margin: 0 0 24px; }
+.stats-row { margin: 0 0 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .stat-card { text-align: center; }
 .stat-num, .fstat-num, .ca-pct, .rg-num, .result-pct {
   font-family: 'Shippori Mincho', serif;
@@ -156,15 +194,15 @@ body::before {
   letter-spacing: 3px;
   color: var(--text3);
   text-transform: uppercase;
-  margin: 28px 0 14px;
+  margin: 20px 0 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 }
 .sec-head::before { content: ''; width: 3px; height: 14px; background: var(--gold); border-radius: 2px; }
-.mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
 .mode-card {
   border-radius: 10px;
-  padding: 20px;
+  padding: 16px 18px;
   cursor: pointer;
   transition: all .25s;
   position: relative;
@@ -182,9 +220,9 @@ body::before {
 }
 .mode-card:hover { border-color: var(--mc-color, var(--gold)); background: var(--surface2); transform: translateY(-2px); }
 .mode-card:hover::before { opacity: 1; }
-.mode-icon { font-size: 24px; margin-bottom: 10px; }
-.mode-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-.mode-desc { font-size: 11px; color: var(--text2); line-height: 1.7; }
+.mode-icon { font-size: 20px; margin-bottom: 8px; }
+.mode-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.mode-desc { font-size: 11px; color: var(--text2); line-height: 1.6; }
 .ch-list, .log-list, .qset-grid, .ch-accuracy-list, .q-status-list, .mistake-list { display: flex; flex-direction: column; gap: 8px; }
 .ch-row {
   display: flex;
@@ -225,7 +263,7 @@ body::before {
 .ch-stat span { color: var(--text2); font-weight: 500; }
 .ch-progress, .ca-bar, .progress-bar, .flash-mini-bar { width: 86px; height: 5px; background: #e6dac5; border-radius: 3px; overflow: hidden; flex-shrink: 0; }
 .ch-progress-fill, .ca-bar-fill, .progress-bar-fill, .flash-mini-fill { height: 100%; border-radius: 3px; transition: width .5s ease; }
-.log-list { max-height: 220px; overflow-y: auto; }
+.log-list { max-height: 180px; overflow-y: auto; }
 .log-item, .qs-item {
   display: flex;
   align-items: center;
@@ -238,7 +276,7 @@ body::before {
 .log-score { margin-left: auto; font-weight: 700; flex-shrink: 0; }
 .log-score.pass { color: var(--green); }
 .log-score.fail { color: var(--red); }
-#mode-select, #stats, #mistakes { padding-top: 28px; }
+#mode-select, #stats, #mistakes, #theory-review { padding-top: 28px; }
 .back-btn {
   display: inline-flex;
   align-items: center;
@@ -439,6 +477,13 @@ body::before {
   accent-color: var(--gold);
 }
 .quiz-inline-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.q-card.important { box-shadow: inset 0 0 0 1px rgba(201,162,83,.28); }
+.q-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .q-card::before {
   content: '';
   position: absolute;
@@ -448,13 +493,54 @@ body::before {
 }
 .q-card.select-card::before { background: linear-gradient(90deg, var(--blue), transparent); }
 .q-card.fill-card::before { background: linear-gradient(90deg, var(--gold), transparent); }
+.q-card.important::after,
+.bl-card.important::after,
+.flash-card.important::after,
+.written-card.important::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(201,162,83,.12);
+}
 .type-pill { margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase; }
+.q-card-badges .type-pill { margin-bottom: 0; }
 .type-pill.select { background: var(--blue-d); color: var(--blue); border: 1px solid rgba(111,163,212,.25); }
 .type-pill.fill { background: var(--gold-d); color: var(--gold); border: 1px solid rgba(201,162,83,.25); }
 .type-pill.written { background: rgba(111,163,212,.12); color: #8fc2ff; border: 1px solid rgba(111,163,212,.25); }
 .type-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.importance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid rgba(201,162,83,.28);
+  background: rgba(201,162,83,.12);
+  color: #8a6324;
+  letter-spacing: .5px;
+}
+.importance-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.importance-pill.high {
+  background: rgba(201,162,83,.18);
+  border-color: rgba(201,162,83,.42);
+  color: #6f4f17;
+}
 .ch-tag { font-size: 10px; letter-spacing: 2px; color: var(--text3); margin-bottom: 16px; }
 .q-text { font-family: 'Shippori Mincho', serif; font-size: clamp(14px, 3vw, 17px); line-height: 1.95; margin-bottom: 22px; }
+.q-card.important .q-text { padding-right: 28px; }
 .opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
 .opt {
   display: flex;
@@ -545,6 +631,7 @@ body::before {
 .feedback.ng { border-color: var(--red); background: var(--red-d); color: #fca5a5; }
 .feedback.info { border-color: var(--gold); background: var(--gold-d); color: #fde68a; }
 .fb-title { font-weight: 700; margin-bottom: 5px; }
+.fb-callout { margin-bottom: 8px; font-size: 12px; font-weight: 700; }
 .fb-body { color: var(--text2); font-size: 12px; }
 .next-btn {
   width: 100%;
@@ -607,9 +694,20 @@ body::before {
 }
 .flash-front { background: linear-gradient(180deg, #fffdfa 0%, #ffffff 100%); }
 .flash-back { background: var(--purple-d); border: 1px solid rgba(167,139,250,.2); transform: rotateY(180deg); }
+.flash-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
 .flash-hint-txt { font-size: 10px; letter-spacing: 3px; color: var(--text3); margin-bottom: 18px; }
 .flash-term-txt { font-family: 'Shippori Mincho', serif; font-size: clamp(22px, 5vw, 30px); font-weight: 700; line-height: 1.4; }
 .flash-term-txt.long { font-size: clamp(16px, 3vw, 22px); line-height: 1.75; letter-spacing: .5px; }
+.flash-card.important .flash-term-txt,
+.flash-card.important .flash-term-txt.long { padding-right: 30px; }
 .flash-def-txt { font-size: 14px; line-height: 1.9; }
 .flash-def-txt.long { font-size: 13px; line-height: 2; }
 .flash-def-txt em { color: var(--purple); font-style: normal; font-weight: 700; }
@@ -655,6 +753,9 @@ body::before {
   position: relative;
   overflow: hidden;
 }
+.bl-card.important {
+  box-shadow: inset 0 0 0 1px rgba(201,162,83,.18);
+}
 .bl-card::before {
   content: '';
   position: absolute;
@@ -664,7 +765,15 @@ body::before {
   background: linear-gradient(90deg, var(--gold), transparent);
 }
 .bl-source { font-size: 11px; color: var(--text3); line-height: 1.8; margin-bottom: 12px; }
+.bl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
 .bl-title { font-family: 'Shippori Mincho', serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.bl-card.important .bl-title { padding-right: 30px; }
 .bl-section { font-size: 12px; color: var(--text2); margin-bottom: 18px; }
 .bl-sentence {
   background: var(--surface2);
@@ -739,6 +848,7 @@ body::before {
   position: relative;
   overflow: hidden;
 }
+.written-card.important { box-shadow: inset 0 0 0 1px rgba(201,162,83,.18); }
 .written-card::before {
   content: '';
   position: absolute;
@@ -753,6 +863,13 @@ body::before {
   line-height: 1.9;
   white-space: pre-wrap;
   margin-bottom: 16px;
+}
+.written-card.important .written-question,
+.written-card.important .written-answer { padding-right: 28px; }
+.written-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
 }
 .written-answer {
   background: var(--surface2);
@@ -821,6 +938,38 @@ body::before {
   font-size: 12px;
   color: var(--text);
   white-space: pre-wrap;
+}
+.theory-meta { font-size: 12px; color: var(--text3); }
+.theory-stage { margin-bottom: 18px; }
+.theory-prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.theory-prompt-item {
+  padding: 12px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.8;
+}
+.theory-note {
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.theory-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.theory-reference {
+  max-height: 420px;
+  overflow-y: auto;
 }
 #result { padding-top: 40px; }
 .result-wrap {
@@ -914,7 +1063,14 @@ body::before {
 ::-webkit-scrollbar-track { background: #f2eadf; }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
 @media (max-width: 720px) {
-  .toolbar-grid, .summary-grid, .stats-row, .result-grid, .mode-grid, .mistake-summary-grid, .mistake-actions { grid-template-columns: 1fr; }
+  .home-hero,
+  .toolbar-grid,
+  .summary-grid,
+  .stats-row,
+  .result-grid,
+  .mode-grid,
+  .mistake-summary-grid,
+  .mistake-actions { grid-template-columns: 1fr; }
   .top-nav, .qset-toolbar, .stats-toolbar, .flash-toolbar, .bl-toolbar, .written-toolbar, .quiz-header, .flash-header { align-items: flex-start; flex-direction: column; }
   .q-card, .result-wrap { padding: 22px 18px; }
   .flash-card, .flash-inner, .flash-face { min-height: 260px; }
@@ -942,9 +1098,24 @@ body::before {
 
   <div class="screen active" id="home">
     <div class="home-hero">
-      <div class="home-eyebrow">専門課程 税理士コース</div>
-      <div class="home-title">財務諸表論<br>要点チェック+</div>
-      <div class="home-sub">選択・穴埋めで理解を確認し、検索付きフラッシュカードで用語を定着させる。</div>
+      <div class="home-hero-main">
+        <div class="home-eyebrow">専門課程 税理士コース</div>
+        <div class="home-title">財務諸表論<br>要点チェック+</div>
+        <div class="home-sub">選択、穴埋め、記述、会計基準を一つの画面で回しながら、残り件数ベースで学習を進める。</div>
+        <div class="home-hero-actions">
+          <button class="inline-btn" onclick="goStudy()">学習を始める</button>
+          <button class="ghost-btn" onclick="showScreen('mistakes');renderMistakes()">ミス帳を見る</button>
+        </div>
+        <div class="home-hero-note">通常セットでは3回正解した問題を自動で外し、必要なときだけ全問復習で戻せます。</div>
+      </div>
+      <div class="home-hero-side">
+        <div>
+          <div class="hero-side-label">Remaining</div>
+          <div class="hero-side-value" id="hero-remaining-count">0</div>
+        </div>
+        <div class="hero-side-text" id="hero-remaining-text">全体の残り件数を表示します。</div>
+        <div class="hero-side-note panel-note" id="hero-focus-text">次に触るべき章をここに表示します。</div>
+      </div>
     </div>
 
     <div class="toolbar-grid">
@@ -996,6 +1167,11 @@ body::before {
         <div class="mode-name">記述トレーニング</div>
         <div class="mode-desc">問題と解答をフラッシュ・太字穴埋め・全文入力で確認する。</div>
       </div>
+      <div class="mode-card" style="--mc-color:var(--red)" onclick="goTheoryReview()">
+        <div class="mode-icon">🧠</div>
+        <div class="mode-name">総合確認問題</div>
+        <div class="mode-desc">各章の理論チェックをまとめて回し、章名付きで復習先につなげる。</div>
+      </div>
       <div class="mode-card" style="--mc-color:var(--gold)" onclick="goBlackletter()">
         <div class="mode-icon">⬛</div>
         <div class="mode-name">会計基準穴埋め</div>
@@ -1019,6 +1195,7 @@ body::before {
       <div class="toggle-group">
         <button class="toggle-btn active" data-type-filter="all" onclick="setQuestionTypeFilter('all')">全形式</button>
         <button class="toggle-btn" data-type-filter="select" onclick="setQuestionTypeFilter('select')">選択のみ</button>
+        <button class="toggle-btn" data-type-filter="ox" onclick="setQuestionTypeFilter('ox')">○×のみ</button>
         <button class="toggle-btn" data-type-filter="fill" onclick="setQuestionTypeFilter('fill')">穴埋めのみ</button>
         <button class="toggle-btn" data-type-filter="written" onclick="setQuestionTypeFilter('written')">記述のみ</button>
       </div>
@@ -1060,8 +1237,9 @@ body::before {
         <input class="search-input" type="search" id="flash-search" placeholder="用語検索" oninput="applyFlashFilter()">
       </div>
       <div class="inline-actions">
-        <button class="mini-btn" onclick="setFlashDeck('all')">全カード</button>
-        <button class="mini-btn" onclick="setFlashDeck('weak')">苦手優先</button>
+        <button class="mini-btn" data-flash-deck="all" onclick="setFlashDeck('all')">全カード</button>
+        <button class="mini-btn" data-flash-deck="weak" onclick="setFlashDeck('weak')">苦手優先</button>
+        <button class="mini-btn" data-flash-deck="important" onclick="setFlashDeck('important')">重要だけ</button>
       </div>
     </div>
 
@@ -1129,6 +1307,28 @@ body::before {
     <div class="written-stage" id="written-stage"></div>
     <div class="feedback" id="written-fb"></div>
     <button class="next-btn" id="written-next" onclick="nextWritten()">次の問題へ →</button>
+  </div>
+
+  <div class="screen" id="theory-review">
+    <div class="flash-header">
+      <button class="back-btn" onclick="showScreen('home')">← ホームへ戻る</button>
+      <div class="flash-count" id="theory-count"></div>
+    </div>
+
+    <div class="written-toolbar">
+      <div class="theory-meta" id="theory-meta"></div>
+      <div class="flash-stats">
+        <div class="fstat"><div class="fstat-num g" id="theory-knew">0</div><div class="fstat-lbl">わかった</div></div>
+        <div class="fstat"><div class="fstat-num a" id="theory-unsure">0</div><div class="fstat-lbl">あいまい</div></div>
+        <div class="fstat"><div class="fstat-num r" id="theory-nope">0</div><div class="fstat-lbl">要復習</div></div>
+      </div>
+    </div>
+
+    <div class="flash-progress-label" id="theory-progress-label">1 / 1</div>
+    <div class="flash-mini-bar"><div class="flash-mini-fill" id="theory-bar"></div></div>
+    <div class="theory-stage" id="theory-stage"></div>
+    <div class="feedback" id="theory-fb"></div>
+    <button class="next-btn" id="theory-next" onclick="nextTheoryReview()">次の問題へ →</button>
   </div>
 
   <div class="screen" id="result">
@@ -1216,18 +1416,22 @@ body::before {
 </div>
 
 <script src="./generated/pdf_dataset.js?v=20260312-01"></script>
+<script src="./generated/ox_generated_data.js?v=20260313-01"></script>
+<script src="./generated/theory_review_data.js?v=20260313-01"></script>
 <script src="./generated/ch14_blackletter_data.js?v=20260312-01"></script>
 <script src="./generated/blackletter_generated_data.js?v=20260312-01"></script>
 <script src="./generated/ch14_written_data.js?v=20260312-01"></script>
 <script src="./generated/written_generated_data.js?v=20260312-01"></script>
 <script>
 const PDF_NOTE_DATA = window.PDF_NOTE_DATA || null;
+const OX_GENERATED = window.OX_GENERATED || [];
+const THEORY_REVIEW_DATA = (window.THEORY_REVIEW_DATA || []).map(normalizeTheoryReviewItem);
 const CH14_BLACKLETTER = window.CH14_BLACKLETTER || [];
 const BLACKLETTER_GENERATED = window.BLACKLETTER_GENERATED || [];
 const CH14_WRITTEN = window.CH14_WRITTEN || [];
 const WRITTEN_GENERATED_DATA = window.WRITTEN_GENERATED_DATA || [];
-const BLACKLETTER_DATA = [...CH14_BLACKLETTER, ...BLACKLETTER_GENERATED];
-const WRITTEN_DATA = [...CH14_WRITTEN, ...WRITTEN_GENERATED_DATA];
+const BLACKLETTER_DATA = [...CH14_BLACKLETTER, ...BLACKLETTER_GENERATED].map(normalizeBlackletterItem);
+const WRITTEN_DATA = [...CH14_WRITTEN, ...WRITTEN_GENERATED_DATA].map(normalizeWrittenItem);
 const CHAPTERS = [
   { key: 'ch1', label: '第１章', title: '財務会計の基礎概念', color: '#c9a253' },
   { key: 'ch2', label: '第２章', title: '一般原則', color: '#4a9eff' },
@@ -1258,6 +1462,85 @@ const CHAPTERS = [
   { key: 'ch27', label: '第27章', title: 'キャッシュ・フロー計算書', color: '#22c55e' },
   { key: 'ch28', label: '第28章', title: '損益計算論３', color: '#f43f5e' },
 ];
+
+function extractImportanceLevelFromText(text) {
+  const matches = String(text || '').match(/★+/g) || [];
+  if (!matches.length) return 0;
+  return Math.min(3, Math.max(...matches.map((value) => value.length)));
+}
+
+function stripImportanceMarks(text) {
+  let cleaned = String(text || '');
+  cleaned = cleaned.replace(/[ \t]*★+[ \t]*/g, ' ');
+  cleaned = cleaned.replace(/[ ]+\n/g, '\n');
+  cleaned = cleaned.replace(/\n[ \t]+\n/g, '\n\n');
+  cleaned = cleaned.replace(/[ \t]{2,}/g, ' ');
+  cleaned = cleaned.replace(/\n{3,}/g, '\n\n');
+  return cleaned.trim();
+}
+
+function getImportanceLabel(level) {
+  if (level >= 2) return '最重要';
+  if (level >= 1) return '重要';
+  return '';
+}
+
+function getImportanceBadge(level) {
+  const label = getImportanceLabel(level);
+  if (!label) return '';
+  return `<span class="importance-pill${level >= 2 ? ' high' : ''}">${label}</span>`;
+}
+
+function normalizeWrittenItem(item) {
+  const importance = Math.max(
+    Number(item?.importance || 0),
+    extractImportanceLevelFromText(item?.question),
+    extractImportanceLevelFromText(item?.answer)
+  );
+  return {
+    ...item,
+    importance,
+    question: stripImportanceMarks(item?.question || ''),
+    answer: stripImportanceMarks(item?.answer || '')
+  };
+}
+
+function normalizeBlackletterItem(item) {
+  const importance = Math.max(
+    Number(item?.importance || 0),
+    extractImportanceLevelFromText(item?.title),
+    extractImportanceLevelFromText(item?.sentence)
+  );
+  return {
+    ...item,
+    importance,
+    title: stripImportanceMarks(item?.title || ''),
+    section: stripImportanceMarks(item?.section || ''),
+    sentence: stripImportanceMarks(item?.sentence || '')
+  };
+}
+
+function normalizeTheoryReviewItem(item) {
+  const importance = Math.max(
+    Number(item?.importance || 0),
+    extractImportanceLevelFromText(item?.prompt_summary?.join?.('\n') || ''),
+    extractImportanceLevelFromText(item?.reference_text || '')
+  );
+  return {
+    ...item,
+    importance,
+    prompt_summary: (item?.prompt_summary || []).map((value) => stripImportanceMarks(value)),
+    reference_text: stripImportanceMarks(item?.reference_text || '')
+  };
+}
+
+function decorateFeedbackBody(q, body, ok) {
+  const importance = Number(q?.importance || 0);
+  const note = importance
+    ? `<div class="fb-callout">${ok ? '重要論点です。定着確認まで続けておくと安定します。' : '重要論点です。章別復習か「重要問題だけ」での再確認が有効です。'}</div>`
+    : '';
+  return `${note}${body || ''}`;
+}
 
 const FLASH_CARDS = [
   { id:'fc1', chapter:'ch1', term:'企業実体の公準', def:'企業会計は<em>資本主から独立した企業単位</em>で行われるという前提。企業と出資者の財産・取引を区別する。' },
@@ -1424,11 +1707,28 @@ const FLASH_CARDS = [
 const WRITTEN_FLASH_CARDS = WRITTEN_DATA.map((item) => ({
   id: `wf_${item.id}`,
   chapter: item.chapter,
+  importance: item.importance || 0,
   term: item.question.replace(/\n/g, '<br>'),
   def: renderWrittenHighlightedAnswer(item).replace(/\n/g, '<br>')
 }));
 
-const ALL_FLASH_CARDS = [...FLASH_CARDS, ...WRITTEN_FLASH_CARDS];
+function stripHtml(text) {
+  return String(text || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim();
+}
+
+function isFlashCardEligible(card) {
+  const term = stripHtml(card.term);
+  const def = stripHtml(card.def);
+  const lineCount = term.split('\n').filter(Boolean).length;
+  if (term.length > 40) return false;
+  if (def.length > 120) return false;
+  if (lineCount > 2) return false;
+  if (/__\d+__|空欄|答えなさい|述べなさい|説明したもの|適当な用語|以下の文章/u.test(term)) return false;
+  if (/^[0-9０-９]+\s/.test(term)) return false;
+  return true;
+}
+
+const ALL_FLASH_CARDS = [...FLASH_CARDS, ...WRITTEN_FLASH_CARDS].filter(isFlashCardEligible);
 
 const QUESTIONS = [
   { id:'c1_s01', chapter:'ch1', type:'select', q:'財務会計の機能として正しい組み合わせはどれか。', opts:['情報提供機能と利害調整機能','情報提供機能と内部管理機能','利害調整機能と税務申告機能','原価計算機能と情報提供機能'], ans:0, exp:'財務会計の機能は情報提供機能と利害調整機能です。' },
@@ -1558,6 +1858,7 @@ const WRITTEN_STUDY_QUESTIONS = WRITTEN_DATA.map((item) => ({
   id: `sq_${item.id}`,
   chapter: item.chapter,
   type: 'written',
+  importance: item.importance || 0,
   q: item.question,
   answer: item.answer,
   hintParts: splitAnswerHints(item.answer),
@@ -1569,6 +1870,7 @@ const BLACKLETTER_STUDY_QUESTIONS = BLACKLETTER_DATA.map((item) => ({
   sourceId: item.id,
   chapter: item.chapter,
   type: 'fill',
+  importance: item.importance || 0,
   q: `${item.title}\n${item.section}`,
   sentence: item.sentence,
   blanks: item.answers,
@@ -1576,7 +1878,8 @@ const BLACKLETTER_STUDY_QUESTIONS = BLACKLETTER_DATA.map((item) => ({
   exp: item.answers.join(' / ')
 }));
 
-const ALL_STUDY_QUESTIONS = [...QUESTIONS, ...WRITTEN_STUDY_QUESTIONS];
+const BASE_QUESTIONS = QUESTIONS.filter((q) => !/_ox\d+$/i.test(q.id));
+const ALL_STUDY_QUESTIONS = [...BASE_QUESTIONS, ...OX_GENERATED, ...WRITTEN_STUDY_QUESTIONS];
 
 function $id(id) {
   const el = document.getElementById(id);
@@ -1616,7 +1919,8 @@ const defaultState = () => ({
   markedQuestions: {},
   lastBlackletterMode: 'choice',
   lastWrittenMode: 'flash',
-  writtenHistory: {}
+  writtenHistory: {},
+  theoryReviewHistory: {}
 });
 
 function loadState() {
@@ -1681,6 +1985,19 @@ function getWrittenH(id) {
   return STATE.writtenHistory[id];
 }
 
+function getTheoryH(id) {
+  if (!STATE.theoryReviewHistory[id]) {
+    STATE.theoryReviewHistory[id] = {
+      tries: 0,
+      knew: 0,
+      unsure: 0,
+      nope: 0,
+      lastRating: null
+    };
+  }
+  return STATE.theoryReviewHistory[id];
+}
+
 function recordQ(id, ok) {
   const h = getQH(id);
   h.tries += 1;
@@ -1715,6 +2032,16 @@ function recordWritten(id, mode, ok = null) {
     h.fullTries += 1;
     if (ok) h.fullCorrect += 1;
   }
+  saveState();
+}
+
+function recordTheory(id, rating) {
+  const h = getTheoryH(id);
+  h.tries += 1;
+  if (rating === 'knew') h.knew += 1;
+  else if (rating === 'unsure') h.unsure += 1;
+  else h.nope += 1;
+  h.lastRating = rating;
   saveState();
 }
 
@@ -1793,12 +2120,27 @@ function getFilteredQuestionsByChapter(chapterKey, typeFilter = 'all') {
   return ALL_STUDY_QUESTIONS.filter((q) => {
     if (q.chapter !== chapterKey) return false;
     if (isGraduatedQuestion(q)) return false;
-    return typeFilter === 'all' || q.type === typeFilter;
+    return matchesQuestionTypeFilter(q, typeFilter);
   });
 }
 
 function isGraduatedQuestion(q) {
   return getQH(q.id).correct >= 3;
+}
+
+function isOxQuestion(q) {
+  return /_ox\d+$/i.test(q.id);
+}
+
+function isImportantQuestion(q) {
+  return Number(q?.importance || 0) > 0;
+}
+
+function matchesQuestionTypeFilter(q, typeFilter) {
+  if (typeFilter === 'all') return true;
+  if (typeFilter === 'ox') return isOxQuestion(q);
+  if (typeFilter === 'select') return q.type === 'select' && !isOxQuestion(q);
+  return q.type === typeFilter;
 }
 
 function getMasteredCount() {
@@ -1947,6 +2289,43 @@ function getResultNextAction() {
   };
 }
 
+function getHomeProgressCopy(coveragePct) {
+  if (coveragePct <= 0) {
+    return {
+      lead: 'まだ学習は始まっていません。',
+      follow: 'まずは1章だけ選んで、最初の確認済みを作りましょう。'
+    };
+  }
+  if (coveragePct >= 100) {
+    return {
+      lead: 'このコースはすべて学習済みです。',
+      follow: '復習したい章を選んで確認しましょう。'
+    };
+  }
+  if (coveragePct >= 70) {
+    return {
+      lead: '完了まであと少しです。',
+      follow: '残りの章を仕上げていきましょう。'
+    };
+  }
+  if (coveragePct >= 30) {
+    return {
+      lead: '学習はちょうど中盤です。',
+      follow: '気になる章を1つ選んで理解を整えましょう。'
+    };
+  }
+  if (coveragePct >= 10) {
+    return {
+      lead: '学習が順調に進んでいます。',
+      follow: '今取り組んでいる章の続きから再開しましょう。'
+    };
+  }
+  return {
+    lead: '学習を始めたところです。',
+    follow: '今の章を少しずつ進めていきましょう。'
+  };
+}
+
 function persistSettingsFromUI() {
   const passRate = clampInt($id('pass-rate').value, 50, 100, 80);
   STATE.passRate = passRate;
@@ -2026,9 +2405,19 @@ function renderHome() {
   let totalTries = 0;
   ALL_STUDY_QUESTIONS.forEach((q) => { totalTries += getQH(q.id).tries; });
   BLACKLETTER_DATA.forEach((item) => { totalTries += getBLH(item.id).tries; });
+  const coverage = getOverallCoverage();
+  const remaining = Math.max(0, coverage.total - coverage.tried);
+  const coveragePct = coverage.total ? Math.round(coverage.tried / coverage.total * 100) : 0;
+  const weakChapter = getWeakChapters(1)[0];
+  const progressCopy = getHomeProgressCopy(coveragePct);
   $id('hs-mastered').textContent = getMasteredCount();
   $id('hs-total-tries').textContent = totalTries;
   $id('hs-streak').textContent = STATE.streak;
+  $id('hero-remaining-count').textContent = remaining;
+  $id('hero-remaining-text').textContent = remaining
+    ? `全 ${coverage.total} 件のうち ${coverage.tried} 件を確認済みです。`
+    : `全 ${coverage.total} 件を確認済みです。`;
+  $id('hero-focus-text').textContent = `${progressCopy.lead} ${progressCopy.follow}`;
 
   const keyword = (STATE.chapterSearch || '').toLowerCase();
   const chapterList = $id('ch-list');
@@ -2135,7 +2524,7 @@ function buildQsetGrid(preselect = '') {
   document.querySelectorAll('[data-type-filter]').forEach((btn) => btn.classList.toggle('active', btn.dataset.typeFilter === _questionTypeFilter));
   $id('qset-summary').textContent = _questionTypeFilter === 'all'
     ? '通常セットでは3回正解した問題を自動で外し、必要なときだけ全問復習で戻せます。'
-    : `${_questionTypeFilter === 'select' ? '選択問題' : _questionTypeFilter === 'fill' ? '穴埋め問題' : '記述問題'}だけを出題します。`;
+    : `${_questionTypeFilter === 'select' ? '選択問題' : _questionTypeFilter === 'ox' ? '○×問題' : _questionTypeFilter === 'fill' ? '穴埋め問題' : '記述問題'}だけを出題します。`;
 
   const mkPool = (chapterKey) => getFilteredQuestionsByChapter(chapterKey, _questionTypeFilter);
   const mkMixedPool = (chapterKey = '') => {
@@ -2145,6 +2534,18 @@ function buildQsetGrid(preselect = '') {
     const baseBlack = chapterKey
       ? BLACKLETTER_STUDY_QUESTIONS.filter((q) => q.chapter === chapterKey)
       : BLACKLETTER_STUDY_QUESTIONS;
+    return shuffle([...baseStudy, ...baseBlack]);
+  };
+  const mkImportantPool = (chapterKey = '') => {
+    const baseStudy = (chapterKey
+      ? ALL_STUDY_QUESTIONS.filter((q) => q.chapter === chapterKey)
+      : ALL_STUDY_QUESTIONS
+    ).filter((q) => !isGraduatedQuestion(q) && matchesQuestionTypeFilter(q, _questionTypeFilter) && isImportantQuestion(q));
+    if (_questionTypeFilter !== 'all') return shuffle(baseStudy);
+    const baseBlack = (chapterKey
+      ? BLACKLETTER_STUDY_QUESTIONS.filter((q) => q.chapter === chapterKey)
+      : BLACKLETTER_STUDY_QUESTIONS
+    ).filter((q) => isImportantQuestion(q));
     return shuffle([...baseStudy, ...baseBlack]);
   };
   const mkChapterChallengePool = (limit = 12) => {
@@ -2170,19 +2571,20 @@ function buildQsetGrid(preselect = '') {
     const otherRest = rest.filter((q) => !weakChapterKeys.has(q.chapter));
     return shuffle([...picked, ...weakRest, ...otherRest].slice(0, limit));
   };
-  const allPool = ALL_STUDY_QUESTIONS.filter((q) => !isGraduatedQuestion(q) && (_questionTypeFilter === 'all' || q.type === _questionTypeFilter));
+  const allPool = ALL_STUDY_QUESTIONS.filter((q) => !isGraduatedQuestion(q) && matchesQuestionTypeFilter(q, _questionTypeFilter));
   const allStudyPool = ALL_STUDY_QUESTIONS.filter((q) => !isGraduatedQuestion(q));
-  const reviewAllPool = ALL_STUDY_QUESTIONS.filter((q) => _questionTypeFilter === 'all' || q.type === _questionTypeFilter);
+  const reviewAllPool = ALL_STUDY_QUESTIONS.filter((q) => matchesQuestionTypeFilter(q, _questionTypeFilter));
   const mistakePool = allPool.filter((q) => {
     const h = getQH(q.id);
     return h.tries > 0 && h.lastResult === 'ng';
   });
-  const markedPool = ALL_STUDY_QUESTIONS.filter((q) => isMarkedQuestion(q.id) && (_questionTypeFilter === 'all' || q.type === _questionTypeFilter));
+  const markedPool = ALL_STUDY_QUESTIONS.filter((q) => isMarkedQuestion(q.id) && matchesQuestionTypeFilter(q, _questionTypeFilter));
   const wrongPool = ALL_STUDY_QUESTIONS.filter((q) => {
-    if (_questionTypeFilter !== 'all' && q.type !== _questionTypeFilter) return false;
+    if (!matchesQuestionTypeFilter(q, _questionTypeFilter)) return false;
     const h = getQH(q.id);
     return h.tries === 0 || h.lastResult === 'ng';
   });
+  const importantPool = mkImportantPool();
   const weakChapter = getWeakChapters(1)[0];
 
   const sets = [
@@ -2190,6 +2592,7 @@ function buildQsetGrid(preselect = '') {
     { key: 'review-all', icon: '🗂️', name: '全問復習', pool: shuffle(reviewAllPool), meta: `${reviewAllPool.length}問 / 卒業済み含む` },
     { key: 'challenge', icon: '🏁', name: '章横断チャレンジ', pool: mkChapterChallengePool(), meta: `${Math.min(12, _questionTypeFilter === 'all' ? allStudyPool.length + BLACKLETTER_STUDY_QUESTIONS.length : allPool.length)}問` },
     { key: 'mixed', icon: '🧩', name: '混合演習', pool: _questionTypeFilter === 'all' ? mkMixedPool() : [], meta: _questionTypeFilter === 'all' ? `${allStudyPool.length + BLACKLETTER_STUDY_QUESTIONS.length}問` : '全形式のみ' },
+    { key: 'important', icon: '◆', name: '重要問題だけ', pool: importantPool, meta: importantPool.length ? `${importantPool.length}問` : '対象なし' },
     { key: 'mistakes', icon: '🩹', name: 'ミスだけ再出題', pool: shuffle(mistakePool), meta: mistakePool.length ? `${mistakePool.length}問` : '対象なし' },
     { key: 'marked', icon: '☑️', name: 'チェック済み', pool: shuffle(markedPool), meta: markedPool.length ? `${markedPool.length}問` : '対象なし' },
     { key: 'wrong', icon: '🔁', name: '未正解のみ', pool: shuffle(wrongPool), meta: wrongPool.length ? `${wrongPool.length}問` : '対象なし' },
@@ -2237,12 +2640,13 @@ function buildQsetGrid(preselect = '') {
     btn.className = `qset-btn${isSelected ? ' selected' : ''}`;
     const selectCount = set.pool.filter((q) => q.type === 'select').length;
     const fillCount = set.pool.filter((q) => q.type === 'fill').length;
+    const importantCount = set.pool.filter((q) => isImportantQuestion(q)).length;
     btn.innerHTML = `
       <span class="qset-icon">${set.icon}</span>
       <div class="qset-info">
         <div class="qset-name">${set.name}</div>
         <div class="qset-count">${set.meta}</div>
-        <div class="qset-meta">選択 ${selectCount} / 穴埋め ${fillCount}</div>
+        <div class="qset-meta">選択 ${selectCount} / 穴埋め ${fillCount}${importantCount ? ` / 重要 ${importantCount}` : ''}</div>
       </div>
       <div class="qset-check"></div>
     `;
@@ -2319,13 +2723,18 @@ function renderQuestion() {
   const wrap = $id('q-card-wrap');
   wrap.innerHTML = '';
   const card = document.createElement('div');
-  card.className = `q-card ${q.type}-card`;
+  card.className = `q-card ${q.type}-card${q.importance ? ' important' : ''}`;
   const ch = CHAPTERS.find((item) => item.key === q.chapter);
+  const typeLabel = isOxQuestion(q) ? '○×問題' : q.type === 'select' ? '選択問題' : q.type === 'fill' ? '穴埋め問題' : '記述問題';
+  const importanceBadge = getImportanceBadge(q.importance || 0);
   card.innerHTML = `
     <div class="q-card-tools">
       <div>
         <div class="ch-tag">${ch ? ch.label + ' ' + ch.title : ''}</div>
-        <div class="type-pill ${q.type}">${q.type === 'select' ? '選択問題' : q.type === 'fill' ? '穴埋め問題' : '記述問題'}</div>
+        <div class="q-card-badges">
+          <div class="type-pill ${q.type}">${typeLabel}</div>
+          ${importanceBadge}
+        </div>
       </div>
       <label class="mark-toggle">
         <input type="checkbox" id="mark-question-toggle" ${isMarkedQuestion(q.id) ? 'checked' : ''} onchange="toggleQuestionMark()">
@@ -2364,7 +2773,7 @@ function pickSelect(chosen) {
     else if (i === chosen) btn.classList.add('wrong');
     else if (i === q.ans) btn.classList.add('reveal');
   });
-  showFb(ok ? 'ok' : 'ng', ok ? '✓ 正解' : '✗ 不正解', q.exp);
+  showFb(ok ? 'ok' : 'ng', ok ? '✓ 正解' : '✗ 不正解', decorateFeedbackBody(q, q.exp, ok));
   showNextBtn();
 }
 
@@ -2432,7 +2841,7 @@ function checkWrittenStudy() {
   _answered = true;
   const ok = values.every((value, index) => normalizeStudyText(value) === normalizeStudyText(parts[index].text));
   recordAnswer(q.id, ok);
-  showFb(ok ? 'ok' : 'ng', ok ? '✓ 正解' : '✗ 不正解', q.exp);
+  showFb(ok ? 'ok' : 'ng', ok ? '✓ 正解' : '✗ 不正解', decorateFeedbackBody(q, q.exp, ok));
   showNextBtn();
 }
 
@@ -2507,7 +2916,7 @@ function checkFill() {
     if (blank.classList.contains('wrong')) blank.textContent = `${blank.dataset.filled} → ${ans}`;
   });
   recordAnswer(q.id, allCorrect);
-  showFb(allCorrect ? 'ok' : 'ng', allCorrect ? '✓ 全問正解' : '✗ 一部不正解', q.exp);
+  showFb(allCorrect ? 'ok' : 'ng', allCorrect ? '✓ 全問正解' : '✗ 一部不正解', decorateFeedbackBody(q, q.exp, allCorrect));
   showNextBtn();
 }
 
@@ -2625,11 +3034,15 @@ function initFlashFilters() {
 function setFlashDeck(mode) {
   _flashDeckMode = mode;
   STATE.flashDeckMode = mode;
+  document.querySelectorAll('[data-flash-deck]').forEach((btn) => btn.classList.toggle('active', btn.dataset.flashDeck === mode));
   saveState();
   applyFlashFilter();
 }
 
 function getBaseFlashPool() {
+  if (_flashDeckMode === 'important') {
+    return shuffle(ALL_FLASH_CARDS.filter((card) => Number(card.importance || 0) > 0));
+  }
   if (_flashDeckMode === 'weak') {
     const rated = ALL_FLASH_CARDS.map((card) => ({
       ...card,
@@ -2642,6 +3055,7 @@ function getBaseFlashPool() {
 
 function goFlash() {
   initFlashFilters();
+  document.querySelectorAll('[data-flash-deck]').forEach((btn) => btn.classList.toggle('active', btn.dataset.flashDeck === _flashDeckMode));
   applyFlashFilter(true);
   showScreen('flash');
 }
@@ -2687,6 +3101,7 @@ function renderFlash() {
   const plainTerm = String(card.term || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '');
   const plainDef = String(card.def || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '');
   const isLongCard = plainTerm.length > 42 || plainDef.length > 160 || plainTerm.includes('\n');
+  const importanceBadge = getImportanceBadge(card.importance || 0);
   $id('flash-count').textContent = `${_fCur + 1} / ${total}`;
   $id('fpl').textContent = `${_fCur + 1} / ${total}`;
   $id('f-bar').style.width = `${(_fCur / total) * 100}%`;
@@ -2695,12 +3110,15 @@ function renderFlash() {
   $id('fs-nope').textContent = _fNope;
   const ch = CHAPTERS.find((item) => item.key === card.chapter);
   $id('flash-stage').innerHTML = `
-    <div class="flash-card${isLongCard ? ' long' : ''}" onclick="flipFlash()">
+    <div class="flash-card${isLongCard ? ' long' : ''}${card.importance ? ' important' : ''}" onclick="flipFlash()">
       <div class="flash-inner" id="flash-inner">
         <div class="flash-face flash-front${isLongCard ? ' long' : ''}">
           <div class="flash-hint-txt">TAP TO FLIP</div>
           <div class="flash-term-txt${isLongCard ? ' long' : ''}">${card.term}</div>
-          <div class="flash-ch-tag">${ch ? ch.label : ''}</div>
+          <div class="flash-meta-row">
+            ${importanceBadge || '<span></span>'}
+            <div class="flash-ch-tag">${ch ? ch.label : ''}</div>
+          </div>
         </div>
         <div class="flash-face flash-back${isLongCard ? ' long' : ''}">
           <div class="flash-hint-txt">定義</div>
@@ -2770,6 +3188,13 @@ let _writtenFlipped = false;
 let _writtenAnswered = false;
 let _writtenHintStep = 0;
 let _writtenFullDrafts = [];
+let _theoryPool = [];
+let _theoryCur = 0;
+let _theoryRevealed = false;
+let _theoryAnswered = false;
+let _theoryKnew = 0;
+let _theoryUnsure = 0;
+let _theoryNope = 0;
 
 function normalizeStudyText(value) {
   return (value || '').replace(/[ \n\r\t　]+/g, '');
@@ -2852,6 +3277,125 @@ function goWritten() {
   renderWritten();
 }
 
+function goTheoryReview() {
+  _theoryPool = shuffle([...THEORY_REVIEW_DATA]);
+  _theoryCur = 0;
+  _theoryRevealed = false;
+  _theoryAnswered = false;
+  _theoryKnew = 0;
+  _theoryUnsure = 0;
+  _theoryNope = 0;
+  showScreen('theory-review');
+  renderTheoryReview();
+}
+
+function flipTheoryReview() {
+  _theoryRevealed = !_theoryRevealed;
+  renderTheoryReview();
+}
+
+function renderTheoryReview() {
+  if (!_theoryPool.length) {
+    $id('theory-count').textContent = '0 / 0';
+    $id('theory-progress-label').textContent = '0 / 0';
+    $id('theory-bar').style.width = '0%';
+    $id('theory-stage').innerHTML = '<div class="empty-state">総合確認問題データがありません。</div>';
+    return;
+  }
+
+  const item = _theoryPool[_theoryCur];
+  const total = _theoryPool.length;
+  const chapterLabel = getChapterLabel(item.chapter);
+  _theoryAnswered = false;
+  $id('theory-count').textContent = `${_theoryCur + 1} / ${total}`;
+  $id('theory-progress-label').textContent = `${_theoryCur + 1} / ${total}`;
+  $id('theory-bar').style.width = `${(_theoryCur / total) * 100}%`;
+  $id('theory-knew').textContent = _theoryKnew;
+  $id('theory-unsure').textContent = _theoryUnsure;
+  $id('theory-nope').textContent = _theoryNope;
+  $id('theory-meta').textContent = `総合確認問題 / ${chapterLabel}${item.source_page ? ` / p.${item.source_page}` : ''}`;
+  $id('theory-fb').className = 'feedback';
+  $id('theory-fb').innerHTML = '';
+  $id('theory-next').className = 'next-btn';
+
+  $id('theory-stage').innerHTML = `
+    <div class="written-card">
+      <div class="written-question">${chapterLabel}</div>
+      <div class="theory-note">各章の理論チェックを総合確認用にまとめています。まずは設問の要点だけ見て、頭の中で答えを再生してください。</div>
+      <div class="theory-prompt-list">
+        ${item.prompt_summary.map((line) => `<div class="theory-prompt-item">${line}</div>`).join('')}
+      </div>
+      ${_theoryRevealed ? `<div class="written-answer theory-reference">${item.reference_text}</div>` : ''}
+      <div class="theory-actions">
+        <button class="written-flip" onclick="flipTheoryReview()">${_theoryRevealed ? '設問に戻る' : '解答を見る'}</button>
+        ${_theoryRevealed ? `
+          <button class="rate-btn knew" onclick="rateTheoryReview('knew')">✓ わかった</button>
+          <button class="rate-btn unsure" onclick="rateTheoryReview('unsure')">△ あいまい</button>
+          <button class="rate-btn nope" onclick="rateTheoryReview('nope')">✗ 要復習</button>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function rateTheoryReview(rating) {
+  if (!_theoryRevealed || _theoryAnswered) return;
+  const item = _theoryPool[_theoryCur];
+  _theoryAnswered = true;
+  recordTheory(item.id, rating);
+  if (rating === 'knew') _theoryKnew += 1;
+  else if (rating === 'unsure') _theoryUnsure += 1;
+  else _theoryNope += 1;
+  $id('theory-knew').textContent = _theoryKnew;
+  $id('theory-unsure').textContent = _theoryUnsure;
+  $id('theory-nope').textContent = _theoryNope;
+
+  if (rating === 'nope') {
+    $id('theory-fb').className = 'feedback show ng';
+    $id('theory-fb').innerHTML = `
+      <div class="fb-title">第${item.chapter.replace('ch', '')}章の復習を優先</div>
+      <div class="fb-body">${getChapterLabel(item.chapter)} の内容です。章別学習に戻して関連問題を回すと定着しやすくなります。</div>
+      <div class="summary-cta"><button class="inline-btn" onclick="goStudyChapter('${item.chapter}')">${getChapterLabel(item.chapter)} を復習</button></div>
+    `;
+  } else if (rating === 'unsure') {
+    $id('theory-fb').className = 'feedback show info';
+    $id('theory-fb').innerHTML = `<div class="fb-title">章名を確認しておきましょう</div><div class="fb-body">${getChapterLabel(item.chapter)} の理論チェックです。あとで章別学習に戻すと効果的です。</div>`;
+  } else {
+    $id('theory-fb').className = 'feedback show ok';
+    $id('theory-fb').innerHTML = `<div class="fb-title">確認できました</div><div class="fb-body">${getChapterLabel(item.chapter)} の論点は押さえられています。</div>`;
+  }
+  $id('theory-next').className = 'next-btn show';
+}
+
+function nextTheoryReview() {
+  _theoryCur += 1;
+  if (_theoryCur >= _theoryPool.length) {
+    $id('theory-bar').style.width = '100%';
+    $id('theory-stage').innerHTML = `
+      <div class="panel" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:16px">🧠</div>
+        <div style="font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;margin-bottom:8px">総合確認問題 完了</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.8">
+          わかった <strong style="color:var(--green)">${_theoryKnew}</strong>
+          ／ あいまい <strong style="color:var(--gold)">${_theoryUnsure}</strong>
+          ／ 要復習 <strong style="color:var(--red)">${_theoryNope}</strong>
+        </div>
+        <div class="inline-actions" style="justify-content:center;margin-top:18px">
+          <button class="inline-btn" onclick="goTheoryReview()">もう一度</button>
+          <button class="inline-btn" onclick="showScreen('mistakes');renderMistakes()">ミス帳を見る</button>
+        </div>
+      </div>
+    `;
+    $id('theory-fb').className = 'feedback';
+    $id('theory-fb').innerHTML = '';
+    $id('theory-next').className = 'next-btn';
+    return;
+  }
+  _theoryRevealed = false;
+  _theoryAnswered = false;
+  renderTheoryReview();
+}
+
 function setWrittenMode(mode) {
   _writtenMode = mode;
   STATE.lastWrittenMode = mode;
@@ -2897,6 +3441,7 @@ function renderWritten() {
 
   const item = _writtenPool[_writtenCur];
   const total = _writtenPool.length;
+  const importanceBadge = getImportanceBadge(item.importance || 0);
   $id('written-count').textContent = `${_writtenCur + 1} / ${total}`;
   $id('written-progress-label').textContent = `${_writtenCur + 1} / ${total}`;
   $id('written-bar').style.width = `${(_writtenCur / total) * 100}%`;
@@ -2907,7 +3452,8 @@ function renderWritten() {
   if (_writtenMode === 'flash') {
     $id('written-meta').textContent = '問題と解答を表裏で確認';
     $id('written-stage').innerHTML = `
-      <div class="written-card">
+      <div class="written-card${item.importance ? ' important' : ''}">
+        ${importanceBadge ? `<div class="written-head">${importanceBadge}</div>` : ''}
         <div class="${_writtenFlipped ? 'written-answer' : 'written-question'}">${_writtenFlipped ? renderWrittenHighlightedAnswer(item) : item.question}</div>
         <button class="written-flip" onclick="flipWritten()">${_writtenFlipped ? '問題に戻る' : '解答を見る'}</button>
       </div>
@@ -2919,7 +3465,8 @@ function renderWritten() {
     $id('written-meta').textContent = '解答中の太字を空欄で再生';
     if (!item.boldPhrases.length) {
       $id('written-stage').innerHTML = `
-        <div class="written-card">
+        <div class="written-card${item.importance ? ' important' : ''}">
+          ${importanceBadge ? `<div class="written-head">${importanceBadge}</div>` : ''}
           <div class="written-question">${item.question}</div>
           <div class="panel-note">この項目は太字抽出データがないため、フラッシュ又は全文穴埋めで学習してください。</div>
         </div>
@@ -2928,7 +3475,8 @@ function renderWritten() {
       return;
     }
     $id('written-stage').innerHTML = `
-      <div class="written-card">
+      <div class="written-card${item.importance ? ' important' : ''}">
+        ${importanceBadge ? `<div class="written-head">${importanceBadge}</div>` : ''}
         <div class="written-question">${item.question}</div>
         <div class="written-answer">${renderWrittenMaskedAnswer(item)}</div>
         <div class="fill-btns"><button class="check-btn" onclick="checkWrittenBold()">答え合わせ</button></div>
@@ -2941,7 +3489,8 @@ function renderWritten() {
   const hints = parts.slice(0, _writtenHintStep);
   $id('written-meta').textContent = '解答全文を入力。ヒントは段階表示';
   $id('written-stage').innerHTML = `
-    <div class="written-card">
+    <div class="written-card${item.importance ? ' important' : ''}">
+      ${importanceBadge ? `<div class="written-head">${importanceBadge}</div>` : ''}
       <div class="written-question">${item.question}</div>
       ${hints.length ? `<div class="written-hints">${hints.map((hint) => `<div class="written-hint">${hint.label ? `${hint.label}<br>` : ''}${buildWrittenHintPreview(hint.text).replace(/\n/g, '<br>')}</div>`).join('')}</div>` : ''}
       ${parts.map((part, index) => `
@@ -2984,7 +3533,7 @@ function checkWrittenBold() {
   _writtenAnswered = true;
   recordWritten(item.id, 'bold', allCorrect);
   $id('written-fb').className = `feedback show ${allCorrect ? 'ok' : 'ng'}`;
-  $id('written-fb').innerHTML = `<div class="fb-title">${allCorrect ? '正解です' : '不正解です'}</div><div class="fb-body">${item.answer}</div>`;
+  $id('written-fb').innerHTML = `<div class="fb-title">${allCorrect ? '正解です' : '不正解です'}</div>${item.importance ? `<div class="fb-callout">${allCorrect ? '重要論点です。もう一度再現できるか確認しておくと安定します。' : '重要論点です。あとで重点的に見直しておくと効果的です。'}</div>` : ''}<div class="fb-body">${item.answer}</div>`;
   $id('written-next').className = 'next-btn show';
 }
 
@@ -3003,7 +3552,7 @@ function checkWrittenFull() {
   _writtenAnswered = true;
   recordWritten(item.id, 'full', ok);
   $id('written-fb').className = `feedback show ${ok ? 'ok' : 'ng'}`;
-  $id('written-fb').innerHTML = `<div class="fb-title">${ok ? '正解です' : '不正解です'}</div><div class="fb-body">${item.answer}</div>`;
+  $id('written-fb').innerHTML = `<div class="fb-title">${ok ? '正解です' : '不正解です'}</div>${item.importance ? `<div class="fb-callout">${ok ? '重要論点です。次回もそのまま書けるか維持確認しておくと安心です。' : '重要論点です。章別復習と合わせて見直しておくと戻りにくくなります。'}</div>` : ''}<div class="fb-body">${item.answer}</div>`;
   $id('written-next').className = 'next-btn show';
 }
 
@@ -3201,11 +3750,15 @@ function renderBlackletter() {
   const actions = _blMode === 'choice'
     ? `<div class="fill-btns"><button class="check-btn" onclick="checkBlackletter()">答え合わせ</button><button class="clear-btn" onclick="clearBlackletter()">クリア</button></div>`
     : `<div class="fill-btns"><button class="check-btn" onclick="checkBlackletter()">入力を採点</button><button class="clear-btn" onclick="clearBlackletter()">クリア</button></div>`;
+  const importanceBadge = getImportanceBadge(item.importance || 0);
 
   $id('bl-stage').innerHTML = `
-    <div class="bl-card">
+    <div class="bl-card${item.importance ? ' important' : ''}">
       <div class="bl-source">${getChapterLabel(item.chapter)} / ${item.title}${item.page ? ` / p.${item.page}` : ''}</div>
-      <div class="bl-title">${item.title}</div>
+      <div class="bl-head">
+        <div class="bl-title">${item.title}</div>
+        ${importanceBadge || ''}
+      </div>
       <div class="bl-section">${item.section}</div>
       <div class="bl-sentence">${sentenceHtml}</div>
       ${answerArea}
@@ -3269,8 +3822,12 @@ function checkBlackletter() {
   $id('bl-ok').textContent = _blOk;
   $id('bl-ng').textContent = _blNg;
   $id('bl-fb').className = `feedback show ${allCorrect ? 'ok' : 'ng'}`;
+  const importanceNote = item.importance
+    ? `<div class="fb-callout">${allCorrect ? '重要論点です。次回も同じ精度で再現できるか確認しておくと安定します。' : '重要論点です。あとで「重要問題だけ」で再確認しておくと戻りにくくなります。'}</div>`
+    : '';
   $id('bl-fb').innerHTML = `
     <div class="fb-title">${allCorrect ? '正解です' : '不正解です'}</div>
+    ${importanceNote}
     <div class="fb-body">${item.answers.map((answer, index) => `${index + 1}. ${answer}`).join(' / ')}</div>
   `;
   $id('bl-next').className = 'next-btn show';
